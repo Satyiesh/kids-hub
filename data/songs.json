@@ -1,0 +1,13 @@
+{
+  "_help": "Play-along songs for the piano. Notes: C D E F G A B c (c = high C). A number after a note makes it longer, e.g. G2.",
+  "songs": [
+    { "id": "twinkle", "name": "Twinkle Twinkle", "emoji": "⭐️", "say": "Twinkle, twinkle, little star",
+      "notes": "C C G G A A G2 F F E E D D C2 G G F F E E D2 G G F F E E D2 C C G G A A G2 F F E E D D C2" },
+    { "id": "mary", "name": "Mary's Lamb", "emoji": "🐑", "say": "Mary had a little lamb",
+      "notes": "E D C D E E E2 D D D2 E G G2 E D C D E E E E D D E D C4" },
+    { "id": "row", "name": "Row Your Boat", "emoji": "🚣", "say": "Row, row, row your boat",
+      "notes": "C C C D E2 E D E F G4 c c c G G G E E E C C C G F E D C4" },
+    { "id": "jingle", "name": "Jingle Bells", "emoji": "🔔", "say": "Jingle bells!",
+      "notes": "E E E2 E E E2 E G C D E4 F F F F F E E E E D D E D2 G2" }
+  ]
+}

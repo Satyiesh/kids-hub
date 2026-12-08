@@ -1,0 +1,11 @@
+{
+  "_help": "Home screen tiles, in order. Set \"enabled\": false to hide one. \"levels\" = how many difficulty levels the game has (0 = none). \"added\" = date the tile was added; it shows a New! badge on the iPad until tapped.",
+  "tiles": [
+    { "id": "videos", "label": "My Videos", "say": "My videos!",      "emoji": "📺", "color": "#ffa8a8", "path": "games/videos/", "levels": 0, "added": "2026-12-08" },
+    { "id": "draw",   "label": "Draw",      "say": "Let's draw!",     "emoji": "🎨", "color": "#ffd8a8", "path": "games/draw/",   "levels": 0, "added": "2026-12-08" },
+    { "id": "abc",    "label": "ABC",       "say": "A, B, C!",        "emoji": "🔤", "color": "#ffec99", "path": "games/abc/",    "levels": 3, "added": "2026-12-08" },
+    { "id": "count",  "label": "Count",     "say": "Let's count!",    "emoji": "🦆", "color": "#b2f2bb", "path": "games/count/",  "levels": 3, "added": "2026-12-08" },
+    { "id": "memory", "label": "Memory",    "say": "Find the pairs!", "emoji": "🧠", "color": "#a5d8ff", "path": "games/memory/", "levels": 3, "added": "2026-12-08" },
+    { "id": "piano",  "label": "Piano",     "say": "Piano time!",     "emoji": "🎹", "color": "#d0bfff", "path": "games/piano/",  "levels": 0, "added": "2026-12-08" }
+  ]
+}

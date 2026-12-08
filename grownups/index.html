@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<title>Grown-ups · Kids Hub</title>
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="grownups">
+<div class="gu">
+  <div class="row"><strong>Grown-ups</strong><a class="gbtn plain" href="../index.html">← Back to games</a></div>
+
+  <h2>Child</h2>
+  <div class="row">
+    <div>Nickname<div class="sub">Shown as “Hi, …!”. Saved only on this iPad.</div></div>
+    <input id="nick" type="text" maxlength="20" placeholder="e.g. Minnie">
+  </div>
+
+  <h2>Voice</h2>
+  <div class="row">
+    <select id="voice"><option value="">Automatic (English)</option></select>
+    <button id="testVoice" class="gbtn">Test</button>
+  </div>
+
+  <h2>Levels</h2>
+  <div class="row">
+    <div>Move up and down levels automatically<div class="sub">4 of the last 5 right = level up; 0–1 right = level down.</div></div>
+    <input id="auto" type="checkbox">
+  </div>
+  <div id="levels"></div>
+
+  <h2>Games shown</h2>
+  <div id="shown"></div>
+
+  <h2>Updates</h2>
+  <div class="row">
+    <div>Get the newest games and videos<div class="sub">Happens by itself when online; use this to force it.</div></div>
+    <button id="update" class="gbtn">Update now</button>
+  </div>
+  <div class="row">
+    <div>Reset all progress<div class="sub">Every game goes back to level 1.</div></div>
+    <button id="reset" class="gbtn warn">Reset</button>
+  </div>
+
+  <h2>Tips for this iPad</h2>
+  <ul class="tips">
+    <li><b>No sound?</b> Check the side switch is not on mute, and the volume is up.</li>
+    <li><b>Keep her in Kids Hub:</b> Settings → General → Accessibility → Guided Access. Open Kids Hub, then triple-click the Home button.</li>
+    <li><b>Block other websites:</b> Settings → Screen Time → Content &amp; Privacy Restrictions → Content Restrictions → Web Content → Allowed Websites Only.</li>
+    <li><b>Time limits:</b> Settings → Screen Time → Downtime.</li>
+  </ul>
+  <div class="ver" id="ver"></div>
+</div>
+<script src="../js/core.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>

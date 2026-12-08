@@ -1,0 +1,4 @@
+{
+  "_help": "Only these videos show in My Videos. Add one with: python3 tools/add_video.py <youtube link> \"Title\"",
+  "videos": []
+}
