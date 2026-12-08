@@ -1,4 +1,61 @@
 {
   "_help": "Only these videos show in My Videos. Add one with: python3 tools/add_video.py <youtube link> \"Title\"",
-  "videos": []
+  "videos": [
+    {
+      "id": "cQMp_6XyCmg",
+      "title": "Old MacDonald"
+    },
+    {
+      "id": "TQkSKctxy8g",
+      "title": "चिव चिव चिमणी"
+    },
+    {
+      "id": "uBweptmCYZg",
+      "title": "Animal Sounds"
+    },
+    {
+      "id": "1Cy7U-nKeVc",
+      "title": "ससा तो ससा"
+    },
+    {
+      "id": "NdiYz20K27Q",
+      "title": "Bath Song"
+    },
+    {
+      "id": "StQyZ1YwbC0",
+      "title": "मनी माऊची पिल्ले"
+    },
+    {
+      "id": "K14Xy6Ntd7w",
+      "title": "If You're Happy"
+    },
+    {
+      "id": "h1IMw1yVqJ4",
+      "title": "अडम् तडम्"
+    },
+    {
+      "id": "auAcsvBCIN0",
+      "title": "Road Trip"
+    },
+    {
+      "id": "5pKs6S44go4",
+      "title": "कुटू बाई कुटू"
+    },
+    {
+      "id": "PIWYVP6hBEM",
+      "title": "Wash Your Hands"
+    },
+    {
+      "id": "eIxPHHPi85o",
+      "title": "घोड्यावर बसले लाडोबा"
+    },
+    {
+      "id": "YaFSwBg1qvg",
+      "title": "Put On Your Shoes"
+    },
+    {
+      "id": "20TG_xMP42E",
+      "title": "Jingle Bells"
+    }
+  ]
 }

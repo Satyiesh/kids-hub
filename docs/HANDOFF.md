@@ -9,7 +9,7 @@ v1 live at **https://satyiesh.github.io/kids-hub/** (repo: https://github.com/Sa
 - Grown-ups page (hold ⚙️ 3 s), offline service worker, Home Screen icon.
 - `tools/check.py` passes (JSON valid, all files cached offline, no iOS-12-unsafe JS/CSS).
 
-## v2 (branch v2-picture-quiz, merged to main locally, not pushed yet)
+## v2 (branch v2-picture-quiz, merged and pushed; live)
 - Picture Quiz engine (`games/quiz/?c=<id>`, data in `data/quiz/*.json`, format in `data/quiz/_FORMAT.md`): Colours, Shapes, Animals, Fruits & Veggies, Vehicles. L1 2 choices, L2 3 look-alikes, L3 clues with 4 choices.
 - Two-page home (Learn / Play), arrows + swipe + dots.
 - Marathi (Hindi voice reads Devanagari) in quiz, Memory, Count; OFF by default; review page `grownups/marathi.html`.
@@ -21,7 +21,7 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 
 ## Not yet tested
 - On the real iPad mini 3 (iOS 12): speech voice, Web Audio, touch, Home Screen install, offline.
-- My Videos with real entries (list is empty until the parent sends links); YouTube embed under Screen Time "Allowed Websites Only".
+- My Videos: 14 videos added 2026-12-09 (7 English, 6 Marathi + Jingle Bells). Not yet confirmed that YouTube's embed plays on iOS 12.5.8 Safari; the YouTube app cannot be installed on iOS 12. Also check the embed under Screen Time "Allowed Websites Only".
 
 ## Next steps
 1. Add approved videos: `python3 tools/add_video.py <link> "Title"`, commit, push.
@@ -31,3 +31,8 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 ## Open questions
 - Child's nickname for the welcome screen (set on the device, not in the repo).
 - Approved YouTube links.
+
+## 2026-12-09 UI/UX pass (in progress)
+- Fixed: page arrows were ovals on iOS 12 (native button padding). Pushed as 930c62d, cache kids-hub-v2.1.
+- My Videos filled from official kids channels under the parent's standing approval (see AGENTS.md).
+- UI/UX grilling session ongoing: real-device review via QuickTime mirror (iPad camera source). The game screens still need capturing.
