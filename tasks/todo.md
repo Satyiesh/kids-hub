@@ -6,7 +6,7 @@
 - [x] Grown-ups page: nickname, voice, auto-level, per-game level, show/hide tiles, update, reset
 - [x] tools/add_video.py, tools/check.py, tools/make_icons.py
 - [x] Test at iPad mini sizes (landscape + portrait), offline reload
-- [ ] Publish to GitHub Pages (needs user OK)
+- [x] Publish to GitHub Pages — https://satyiesh.github.io/kids-hub/
 - [ ] Test on the real iPad (iOS 12)
 
 ## Review
