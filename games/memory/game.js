@@ -11,6 +11,7 @@
   ];
   var app = document.getElementById('app');
   var board, cards, pairs;
+  ANIMALS = ANIMALS.map(function (a) { return [a[0], a[1], '']; });
 
   function layout() {
     if (!board) return;
@@ -43,7 +44,7 @@
         if (busy || c.isUp) return;
         c.isUp = true;
         flip(c, animal[0]);
-        K.speak(animal[1]);
+        K.speak(K.both(animal[1], animal[2]));
         open.push({ card: c, animal: animal });
         if (open.length < 2) return;
         busy = true;
@@ -54,7 +55,7 @@
             a.card.classList.add('done');
             b.card.classList.add('done');
             K.sfx.yes();
-            K.speak('Match! ' + a.animal[1] + '!');
+            K.speak(K.both('Match! ' + a.animal[1] + '!', a.animal[2]));
             found++;
             busy = false;
             if (found === pairs) setTimeout(finish, 900);
@@ -98,5 +99,9 @@
     }, 150);
   }
 
-  round();
+  // Use the Animals list (with Marathi names); fall back to the built-in list offline.
+  K.getJSON('data/quiz/animals.json').then(function (d) {
+    var list = (d.items || []).filter(function (i) { return i.emoji; });
+    if (list.length >= 6) ANIMALS = list.map(function (i) { return [i.emoji, i.name, i.mr]; });
+  }).catch(function () {}).then(round);
 })();

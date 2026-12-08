@@ -345,3 +345,46 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes wobble { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2vmin); } 75% { transform: translateX(2vmin); } }
 @-webkit-keyframes glow { from { box-shadow: 0 1.2vmin 0 rgba(0, 0, 0, .18); } to { box-shadow: 0 0 0 1.4vmin #fff, 0 0 5vmin 2vmin #ffd43b; } }
 @keyframes glow { from { box-shadow: 0 1.2vmin 0 rgba(0, 0, 0, .18); } to { box-shadow: 0 0 0 1.4vmin #fff, 0 0 5vmin 2vmin #ffd43b; } }
+
+/* ---------- Picture Quiz (v2) ---------- */
+.pic { display: inline-block; line-height: 1; vertical-align: middle; }
+.pic-svg { width: 1em; height: 1em; }
+.pic-svg svg { display: block; width: 100%; height: 100%; }
+.picbtn { font-size: 11vmin; }
+.picchoice { font-size: 15vmin; }
+.choices.four .choice { min-width: 22vmin; height: 22vmin; margin: 1.5vmin; font-size: 13vmin; }
+.ask {
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: center; justify-content: center;
+}
+.ask .em-big + .speak-btn { margin-left: 4vmin; }
+.card .pic { font-size: 26vmin; }
+.card .mr { font-size: 9vmin; color: #7048e8; margin-top: 1vmin; }
+.card .like { font-size: 10vmin; margin-top: 1vmin; }
+
+/* ---------- two-page home screen (v2) ---------- */
+.pager { -webkit-flex: 1; flex: 1; position: relative; overflow: hidden; }
+.track {
+  display: -webkit-flex; display: flex; height: 100%;
+  -webkit-transition: -webkit-transform .35s ease; transition: transform .35s ease;
+}
+.track .tiles { -webkit-flex: none; flex: none; height: 100%; padding-bottom: 2vmin; }
+.hub-nav {
+  height: 15vmin; padding: 0 4vmin 2vmin;
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: space-between; justify-content: space-between;
+}
+.nav-arrow {
+  width: 13vmin; height: 13vmin; border-radius: 50%; border: 0;
+  background: #fff; font-size: 7vmin;
+  box-shadow: 0 1vmin 0 rgba(0, 0, 0, .12);
+}
+.nav-arrow.off { visibility: hidden; }
+.nav-arrow.hint { -webkit-animation: nudge 1s infinite; animation: nudge 1s infinite; }
+.dots span { display: inline-block; width: 3vmin; height: 3vmin; margin: 0 1.2vmin; border-radius: 50%; background: #d9cbe8; }
+.dots span.on { background: var(--ink); }
+@-webkit-keyframes nudge { 0%, 100% { -webkit-transform: translateX(0); } 50% { -webkit-transform: translateX(1.6vmin); } }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1.6vmin); } }
+.gu .row .pic { font-size: 30px; margin-right: 6px; }

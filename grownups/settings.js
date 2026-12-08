@@ -27,6 +27,10 @@
   $('voice').addEventListener('change', function () { s.voiceName = $('voice').value; persist(); });
   K.tap($('testVoice'), function () { K.speak('Hello! A is for apple. Let us count: one, two, three!'); });
 
+  // Marathi (off until the family has checked the words)
+  $('marathi').checked = !!s.marathi;
+  $('marathi').addEventListener('change', function () { s.marathi = $('marathi').checked; persist(); });
+
   // Auto levels
   $('auto').checked = s.autoLevel !== false;
   $('auto').addEventListener('change', function () { s.autoLevel = $('auto').checked; persist(); });

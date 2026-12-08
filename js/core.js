@@ -6,7 +6,7 @@
 var K = (function () {
   'use strict';
 
-  var VERSION = '1.0.0';
+  var VERSION = '2.0.0';
 
   // Path from the current page back to the site root ("" on the hub, "../../" in a game).
   var me = document.currentScript;
@@ -27,7 +27,7 @@ var K = (function () {
     try { localStorage.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) { /* private mode */ }
   }
 
-  var DEFAULTS = { nickname: '', voiceName: '', autoLevel: true, hidden: {} };
+  var DEFAULTS = { nickname: '', voiceName: '', autoLevel: true, marathi: false, hidden: {} };
   function settings() {
     var s = load('settings', {}), out = {};
     for (var k in DEFAULTS) {
@@ -37,7 +37,7 @@ var K = (function () {
     }
     return out;
   }
-  function saveSettings(s) { save('settings', s); voice = null; }
+  function saveSettings(s) { save('settings', s); voice = null; mrVoice = undefined; }
 
   if (!load('firstRun', null)) save('firstRun', today());
   function today() { return new Date().toISOString().slice(0, 10); }
@@ -70,7 +70,7 @@ var K = (function () {
     return voice;
   }
   if (window.speechSynthesis && 'onvoiceschanged' in speechSynthesis) {
-    speechSynthesis.onvoiceschanged = function () { voice = null; };
+    speechSynthesis.onvoiceschanged = function () { voice = null; mrVoice = undefined; };
   }
   function englishVoices() {
     if (!window.speechSynthesis) return [];
@@ -79,24 +79,100 @@ var K = (function () {
     });
   }
 
-  function speak(text, onend) {
+  // Marathi: use a Marathi voice if the iPad has one, otherwise Hindi (same Devanagari script).
+  var mrVoice; // undefined = not looked up yet, null = none available
+  function marathiVoice() {
+    if (mrVoice !== undefined) return mrVoice;
+    if (!window.speechSynthesis) return null;
+    var list = speechSynthesis.getVoices() || [];
+    if (!list.length) return null; // voices not loaded yet; try again next time
+    var wanted = ['mr-in', 'hi-in'];
+    mrVoice = null;
+    for (var w = 0; w < wanted.length && !mrVoice; w++) {
+      for (var i = 0; i < list.length; i++) {
+        if ((list[i].lang || '').toLowerCase().replace('_', '-') === wanted[w]) { mrVoice = list[i]; break; }
+      }
+    }
+    return mrVoice;
+  }
+  function marathiOn() { return !!settings().marathi; }
+  // English line, plus the Marathi word when the grown-ups switched Marathi on.
+  function both(en, mr) { return marathiOn() && mr ? [en, { mr: mr }] : [en]; }
+
+  // speak('Hello') or speak(['Cat!', { mr: 'मांजर' }]) - parts are said one after another.
+  function speak(parts, onend) {
     var done = false;
     function finish() { if (!done) { done = true; if (onend) onend(); } }
+    if (!(parts instanceof Array)) parts = [parts];
+    var list = [];
+    parts.forEach(function (p) {
+      if (!p) return;
+      if (typeof p === 'string') list.push({ text: p, mr: false });
+      else if (p.mr && marathiVoice()) list.push({ text: p.mr, mr: true });
+    });
     var synth = window.speechSynthesis;
-    if (!synth || !text) { setTimeout(finish, 0); return; }
+    if (!synth || !list.length) { setTimeout(finish, 0); return; }
     try {
       synth.cancel();
-      var u = new SpeechSynthesisUtterance(String(text));
-      var v = chooseVoice();
-      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-IN'; }
-      u.rate = 0.9;
-      u.pitch = 1.1;
-      u.onend = finish;
-      u.onerror = finish;
-      synth.speak(u);
+      var chars = 0;
+      list.forEach(function (p, i) {
+        var u = new SpeechSynthesisUtterance(p.text);
+        var v = p.mr ? marathiVoice() : chooseVoice();
+        if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-IN'; }
+        u.rate = p.mr ? 0.8 : 0.9;
+        u.pitch = 1.1;
+        if (i === list.length - 1) { u.onend = finish; u.onerror = finish; }
+        chars += p.text.length;
+        synth.speak(u);
+      });
       // Safety net: iOS sometimes never fires onend.
-      setTimeout(finish, 900 + String(text).length * 110);
+      setTimeout(finish, 900 * list.length + chars * 110);
     } catch (e) { finish(); }
+  }
+
+  /* ---------- pictures: emoji, colour blobs, drawn shapes ---------- */
+  function starPoints() {
+    var pts = [];
+    for (var i = 0; i < 10; i++) {
+      var r = i % 2 ? 19 : 46, a = -Math.PI / 2 + i * Math.PI / 5;
+      pts.push((50 + r * Math.cos(a)).toFixed(1) + ',' + (54 + r * Math.sin(a)).toFixed(1));
+    }
+    return pts.join(' ');
+  }
+  var SHAPES = {
+    circle: '<circle cx="50" cy="50" r="43"/>',
+    oval: '<ellipse cx="50" cy="50" rx="46" ry="30"/>',
+    square: '<rect x="9" y="9" width="82" height="82" rx="4"/>',
+    rectangle: '<rect x="3" y="26" width="94" height="48" rx="4"/>',
+    diamond: '<polygon points="50,3 88,50 50,97 12,50"/>',
+    triangle: '<polygon points="50,8 95,90 5,90"/>',
+    star: '<polygon points="' + starPoints() + '"/>',
+    heart: '<path d="M50 90 C22 70 4 52 4 31 C4 16 15 6 29 6 C39 6 46 12 50 20 C54 12 61 6 71 6 C85 6 96 16 96 31 C96 52 78 70 50 90Z"/>'
+  };
+  var BLOB = '<path d="M50 5 C69 3 91 15 93 36 C97 55 88 79 67 90 C49 99 25 94 13 78 C1 61 4 37 16 21 C25 10 36 6 50 5Z"/>';
+  var SHAPE_COLORS = ['#e03131', '#fd7e14', '#f59f00', '#2f9e44', '#1c7ed6', '#7048e8', '#e64980', '#0c8599'];
+
+  // item.emoji -> emoji; item.color -> paint blob; item.shape -> drawn shape in `color` (or a random one).
+  function picture(item, color) {
+    var span = document.createElement('span');
+    if (item.emoji) {
+      span.className = 'pic pic-emoji';
+      span.textContent = item.emoji;
+      return span;
+    }
+    var body, fill, stroke = 'none';
+    if (item.color) {
+      body = BLOB;
+      fill = item.color;
+      if (/^#f{3}(f{3})?$/i.test(item.color)) stroke = '#adb5bd'; // white needs an outline
+    } else {
+      body = SHAPES[item.shape] || SHAPES.circle;
+      fill = color || pick(SHAPE_COLORS);
+    }
+    span.className = 'pic pic-svg';
+    span.innerHTML = '<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+      '<g fill="' + fill + '" stroke="' + stroke + '" stroke-width="3" stroke-linejoin="round">' + body + '</g></svg>';
+    return span;
   }
 
   /* ---------- sound effects (Web Audio, no files) ---------- */
@@ -286,7 +362,8 @@ var K = (function () {
     load: load, save: save, today: today,
     settings: settings, saveSettings: saveSettings,
     getJSON: getJSON,
-    speak: speak, englishVoices: englishVoices, sfx: sfx,
+    speak: speak, both: both, marathiOn: marathiOn, marathiVoice: marathiVoice, englishVoices: englishVoices, sfx: sfx,
+    picture: picture, SHAPE_COLORS: SHAPE_COLORS,
     level: level, setLevel: setLevel, record: record, gameState: gameState, resetProgress: resetProgress,
     el: el, tap: tap, hold: hold, wobble: wobble, celebrate: celebrate, notice: notice, setBack: setBack,
     randInt: randInt, pick: pick, shuffle: shuffle

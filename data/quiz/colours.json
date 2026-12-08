@@ -1,0 +1,162 @@
+{
+ "id": "colours",
+ "ask": "Find {name}!",
+ "items": [
+  {
+   "id": "red",
+   "name": "Red",
+   "mr": "लाल",
+   "color": "#e03131",
+   "level": 1,
+   "group": "warm",
+   "like": "🍎",
+   "say": "Like an apple!",
+   "clues": [
+    {
+     "q": "What colour is an apple?",
+     "show": "🍎"
+    }
+   ]
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "mr": "नारंगी",
+   "color": "#fd7e14",
+   "group": "warm",
+   "like": "🍊",
+   "say": "Like an orange!",
+   "clues": [
+    {
+     "q": "What colour is an orange?",
+     "show": "🍊"
+    }
+   ]
+  },
+  {
+   "id": "yellow",
+   "name": "Yellow",
+   "mr": "पिवळा",
+   "color": "#fcc419",
+   "level": 1,
+   "group": "light",
+   "like": "🍌",
+   "say": "Like a banana!",
+   "clues": [
+    {
+     "q": "What colour is a banana?",
+     "show": "🍌"
+    }
+   ]
+  },
+  {
+   "id": "green",
+   "name": "Green",
+   "mr": "हिरवा",
+   "color": "#2f9e44",
+   "level": 1,
+   "group": "cool",
+   "like": "🐸",
+   "say": "Like a frog!",
+   "clues": [
+    {
+     "q": "What colour is a frog?",
+     "show": "🐸"
+    }
+   ]
+  },
+  {
+   "id": "blue",
+   "name": "Blue",
+   "mr": "निळा",
+   "color": "#1c7ed6",
+   "level": 1,
+   "group": "cool",
+   "like": "🐳",
+   "say": "Like a whale!",
+   "clues": [
+    {
+     "q": "What colour is the whale?",
+     "show": "🐳"
+    }
+   ]
+  },
+  {
+   "id": "purple",
+   "name": "Purple",
+   "mr": "जांभळा",
+   "color": "#7048e8",
+   "group": "cool",
+   "like": "🍇",
+   "say": "Like grapes!",
+   "clues": [
+    {
+     "q": "What colour are these grapes?",
+     "show": "🍇"
+    }
+   ]
+  },
+  {
+   "id": "pink",
+   "name": "Pink",
+   "mr": "गुलाबी",
+   "color": "#f06595",
+   "group": "warm",
+   "like": "🐷",
+   "say": "Like a piggy!",
+   "clues": [
+    {
+     "q": "What colour is the piggy?",
+     "show": "🐷"
+    }
+   ]
+  },
+  {
+   "id": "brown",
+   "name": "Brown",
+   "mr": "तपकिरी",
+   "color": "#8d5524",
+   "group": "dark",
+   "like": "🐻",
+   "say": "Like a bear!",
+   "clues": [
+    {
+     "q": "What colour is the bear?",
+     "show": "🐻"
+    }
+   ]
+  },
+  {
+   "id": "black",
+   "name": "Black",
+   "mr": "काळा",
+   "color": "#212529",
+   "level": 1,
+   "group": "dark",
+   "like": "🕶️",
+   "say": "Like sunglasses!",
+   "clues": [
+    {
+     "q": "What colour are sunglasses?",
+     "show": "🕶️"
+    }
+   ]
+  },
+  {
+   "id": "white",
+   "name": "White",
+   "mr": "पांढरा",
+   "color": "#ffffff",
+   "level": 1,
+   "group": "light",
+   "like": "🥛",
+   "say": "Like milk!",
+   "clues": [
+    {
+     "q": "What colour is milk?",
+     "show": "🥛"
+    }
+   ]
+  }
+ ]
+}

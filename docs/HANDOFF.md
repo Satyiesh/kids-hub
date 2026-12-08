@@ -9,7 +9,14 @@ v1 live at **https://satyiesh.github.io/kids-hub/** (repo: https://github.com/Sa
 - Grown-ups page (hold ⚙️ 3 s), offline service worker, Home Screen icon.
 - `tools/check.py` passes (JSON valid, all files cached offline, no iOS-12-unsafe JS/CSS).
 
-## Tested (desktop browser at 1024×768 and 768×1024)
+## v2 (branch v2-picture-quiz, merged to main locally, not pushed yet)
+- Picture Quiz engine (`games/quiz/?c=<id>`, data in `data/quiz/*.json`, format in `data/quiz/_FORMAT.md`): Colours, Shapes, Animals, Fruits & Veggies, Vehicles. L1 2 choices, L2 3 look-alikes, L3 clues with 4 choices.
+- Two-page home (Learn / Play), arrows + swipe + dots.
+- Marathi (Hindi voice reads Devanagari) in quiz, Memory, Count; OFF by default; review page `grownups/marathi.html`.
+- Tested: every category x level (choice counts, single right answer, pictures render, clues), Marathi speech parts, pager. Not tested on the real iPad.
+- Next: family reviews Marathi words on the iPad review page; send corrections.
+
+## Tested v1 (desktop browser at 1024×768 and 768×1024)
 Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play-along to the end, Draw (brush, stamp, eraser, undo), grown-ups page, nickname + hidden tile, offline reload with server stopped, level-up/down rule.
 
 ## Not yet tested

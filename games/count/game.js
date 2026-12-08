@@ -19,6 +19,7 @@
   // Rising notes so counting sounds like climbing up.
   var NOTES = [261.63, 293.66, 329.63, 349.23, 392, 440, 493.88, 523.25, 587.33, 659.25];
   var asked = 0;
+  var MR = []; // Marathi numbers 1-20 from data/numbers.json
 
   function noun(t, n) { return n === 1 ? t.one : t.many; }
 
@@ -53,7 +54,7 @@
         o.appendChild(K.el('span', 'n', String(tapped)));
         o.classList.add('counted');
         K.sfx.note(NOTES[(tapped - 1) % NOTES.length], 0.4);
-        K.speak(String(tapped));
+        K.speak(K.both(String(tapped), MR[tapped - 1]));
       });
       return o;
     }
@@ -84,7 +85,7 @@
           K.sfx.yes();
           var change = K.record(GAME, firstTry, MAX);
           asked++;
-          K.speak('Yes! ' + n + ' ' + noun(t, n) + '!', function () {
+          K.speak(K.both('Yes! ' + n + ' ' + noun(t, n) + '!', MR[n - 1]), function () {
             if (change > 0) K.celebrate('Level up! Super counting!', round);
             else if (asked % 5 === 0) K.celebrate(null, round);
             else setTimeout(round, 300);
@@ -113,5 +114,5 @@
     return picks.sort(function (x, y) { return x - y; });
   }
 
-  round();
+  K.getJSON('data/numbers.json').then(function (d) { MR = d.mr || []; }).catch(function () {}).then(round);
 })();

@@ -1,0 +1,119 @@
+{
+ "id": "shapes",
+ "ask": "Find the {name}!",
+ "items": [
+  {
+   "id": "circle",
+   "name": "Circle",
+   "mr": "वर्तुळ",
+   "shape": "circle",
+   "level": 1,
+   "kind": "round",
+   "group": "round",
+   "say": "Round like a ball!",
+   "clues": [
+    {
+     "q": "Which shape is a ball?",
+     "show": "⚽️"
+    }
+   ]
+  },
+  {
+   "id": "oval",
+   "name": "Oval",
+   "mr": "अंडाकृती",
+   "shape": "oval",
+   "kind": "round",
+   "group": "round",
+   "say": "Like an egg!",
+   "clues": [
+    {
+     "q": "Which shape is an egg?",
+     "show": "🥚"
+    }
+   ]
+  },
+  {
+   "id": "square",
+   "name": "Square",
+   "mr": "चौरस",
+   "shape": "square",
+   "level": 1,
+   "kind": "corners",
+   "group": "box",
+   "say": "Four sides, all the same!",
+   "clues": [
+    "Which shape has four sides all the same?"
+   ]
+  },
+  {
+   "id": "rectangle",
+   "name": "Rectangle",
+   "mr": "आयत",
+   "shape": "rectangle",
+   "kind": "corners",
+   "group": "box",
+   "say": "Like a door!",
+   "clues": [
+    {
+     "q": "Which shape is a door?",
+     "show": "🚪"
+    }
+   ]
+  },
+  {
+   "id": "diamond",
+   "name": "Diamond",
+   "mr": "हिरा",
+   "shape": "diamond",
+   "kind": "corners",
+   "group": "box",
+   "say": "Like a kite!",
+   "clues": [
+    "Which shape is like a kite?"
+   ]
+  },
+  {
+   "id": "triangle",
+   "name": "Triangle",
+   "mr": "त्रिकोण",
+   "shape": "triangle",
+   "level": 1,
+   "kind": "pointy",
+   "group": "pointy",
+   "say": "Three sides!",
+   "clues": [
+    {
+     "q": "Which shape is a slice of pizza?",
+     "show": "🍕"
+    },
+    "Which shape has three sides?"
+   ]
+  },
+  {
+   "id": "star",
+   "name": "Star",
+   "mr": "तारा",
+   "shape": "star",
+   "level": 1,
+   "kind": "pointy",
+   "group": "pointy",
+   "say": "Twinkle twinkle!",
+   "clues": [
+    "Which shape twinkles in the night sky?"
+   ]
+  },
+  {
+   "id": "heart",
+   "name": "Heart",
+   "mr": "हृदय",
+   "shape": "heart",
+   "kind": "pointy",
+   "group": "pointy",
+   "say": "I love you!",
+   "clues": [
+    "Which shape means I love you?"
+   ]
+  }
+ ]
+}

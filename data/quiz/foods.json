@@ -1,0 +1,278 @@
+{
+ "id": "foods",
+ "ask": "Find the {name}!",
+ "items": [
+  {
+   "id": "mango",
+   "name": "Mango",
+   "mr": "आंबा",
+   "emoji": "🥭",
+   "level": 1,
+   "group": "yellow",
+   "say": "The king of fruits!",
+   "clues": [
+    "Which fruit is the king of fruits?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "banana",
+   "name": "Banana",
+   "mr": "केळं",
+   "emoji": "🍌",
+   "level": 1,
+   "group": "yellow",
+   "say": "Yellow and long!",
+   "clues": [
+    "Which fruit is yellow and long?",
+    "Which one do monkeys love?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "mr": "सफरचंद",
+   "emoji": "🍎",
+   "level": 1,
+   "group": "red",
+   "say": "Crunchy!",
+   "clues": [
+    "Which one is a fruit?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "grapes",
+   "name": "Grapes",
+   "mr": "द्राक्षे",
+   "emoji": "🍇",
+   "level": 1,
+   "group": "small",
+   "say": "Little and round!",
+   "clues": [
+    "Which fruit grows in bunches?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "watermelon",
+   "name": "Watermelon",
+   "mr": "कलिंगड",
+   "emoji": "🍉",
+   "group": "big",
+   "say": "Green outside, red inside!",
+   "clues": [
+    "Which fruit is green outside and red inside?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "coconut",
+   "name": "Coconut",
+   "mr": "नारळ",
+   "emoji": "🥥",
+   "group": "big",
+   "say": "It has water inside!",
+   "clues": [
+    "Which fruit has water inside?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "orange",
+   "name": "Orange",
+   "mr": "संत्रं",
+   "emoji": "🍊",
+   "level": 1,
+   "group": "round",
+   "say": "Juicy!",
+   "clues": [
+    "Which one is a fruit?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "pineapple",
+   "name": "Pineapple",
+   "mr": "अननस",
+   "emoji": "🍍",
+   "group": "big",
+   "say": "Spiky outside, sweet inside!",
+   "clues": [
+    "Which fruit has spiky leaves on top?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberry",
+   "mr": "स्ट्रॉबेरी",
+   "emoji": "🍓",
+   "group": "red",
+   "say": "Sweet and red!",
+   "clues": [
+    "Which one is a fruit?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "lemon",
+   "name": "Lemon",
+   "mr": "लिंबू",
+   "emoji": "🍋",
+   "group": "yellow",
+   "say": "So sour!",
+   "clues": [
+    "Which fruit is very sour?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "pear",
+   "name": "Pear",
+   "mr": "नासपती",
+   "emoji": "🍐",
+   "group": "round",
+   "clues": [
+    "Which one is a fruit?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "cherries",
+   "name": "Cherries",
+   "mr": "चेरी",
+   "emoji": "🍒",
+   "group": "small",
+   "say": "Two little cherries!",
+   "clues": [
+    "Which one is a fruit?"
+   ],
+   "kind": "fruit"
+  },
+  {
+   "id": "carrot",
+   "name": "Carrot",
+   "mr": "गाजर",
+   "emoji": "🥕",
+   "level": 1,
+   "group": "long",
+   "say": "Rabbits love carrots!",
+   "clues": [
+    "Which one is a vegetable?",
+    "Which one do rabbits love?"
+   ],
+   "kind": "veg"
+  },
+  {
+   "id": "tomato",
+   "name": "Tomato",
+   "mr": "टोमॅटो",
+   "emoji": "🍅",
+   "level": 1,
+   "group": "red",
+   "say": "Red and round!",
+   "clues": [
+    "Which one is a vegetable?"
+   ],
+   "kind": "veg"
+  },
+  {
+   "id": "potato",
+   "name": "Potato",
+   "mr": "बटाटा",
+   "emoji": "🥔",
+   "level": 1,
+   "group": "round",
+   "say": "We make chips from potatoes!",
+   "clues": [
+    "Which vegetable do we make chips from?"
+   ],
+   "kind": "veg"
+  },
+  {
+   "id": "brinjal",
+   "name": "Brinjal",
+   "mr": "वांगं",
+   "emoji": "🍆",
+   "group": "long",
+   "say": "Purple and shiny!",
+   "clues": [
+    "Which vegetable is purple?"
+   ],
+   "kind": "veg"
+  },
+  {
+   "id": "corn",
+   "name": "Corn",
+   "mr": "मका",
+   "emoji": "🌽",
+   "group": "yellow",
+   "say": "Yummy corn!",
+   "clues": [
+    "Which one is a vegetable?"
+   ],
+   "kind": "veg"
+  },
+  {
+   "id": "cucumber",
+   "name": "Cucumber",
+   "mr": "काकडी",
+   "emoji": "🥒",
+   "group": "long",
+   "say": "Cool and crunchy!",
+   "clues": [
+    "Which one is a vegetable?"
+   ],
+   "kind": "veg"
+  },
+  {
+   "id": "chilli",
+   "name": "Chilli",
+   "mr": "मिरची",
+   "emoji": "🌶️",
+   "group": "red",
+   "say": "Hot hot hot!",
+   "clues": [
+    "Which one is very spicy?"
+   ],
+   "kind": "veg"
+  },
+  {
+   "id": "broccoli",
+   "name": "Broccoli",
+   "mr": "ब्रोकोली",
+   "emoji": "🥦",
+   "group": "green",
+   "say": "It looks like a little tree!",
+   "clues": [
+    "Which vegetable looks like a little tree?"
+   ],
+   "kind": "veg"
+  },
+  {
+   "id": "spinach",
+   "name": "Spinach",
+   "mr": "पालक",
+   "emoji": "🥬",
+   "group": "green",
+   "say": "Green leaves make you strong!",
+   "clues": [
+    "Which one is a vegetable?"
+   ],
+   "kind": "veg"
+  },
+  {
+   "id": "mushroom",
+   "name": "Mushroom",
+   "mr": "मशरूम",
+   "emoji": "🍄",
+   "group": "small",
+   "clues": [
+    "Which one is a vegetable?"
+   ],
+   "kind": "veg"
+  }
+ ]
+}

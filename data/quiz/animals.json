@@ -1,0 +1,254 @@
+{
+ "id": "animals",
+ "ask": "Find the {name}!",
+ "items": [
+  {
+   "id": "cow",
+   "name": "Cow",
+   "mr": "गाय",
+   "emoji": "🐄",
+   "level": 1,
+   "kind": "farm",
+   "group": "horns",
+   "say": "Moo!",
+   "clues": [
+    "Who says moo?"
+   ]
+  },
+  {
+   "id": "buffalo",
+   "name": "Buffalo",
+   "mr": "म्हैस",
+   "emoji": "🐃",
+   "kind": "farm",
+   "group": "horns",
+   "say": "Mooo!",
+   "clues": [
+    "Who loves to sit in the mud?"
+   ]
+  },
+  {
+   "id": "goat",
+   "name": "Goat",
+   "mr": "शेळी",
+   "emoji": "🐐",
+   "kind": "farm",
+   "group": "horns",
+   "say": "Meh-eh-eh!",
+   "clues": [
+    "Who says meh-eh-eh?"
+   ]
+  },
+  {
+   "id": "dog",
+   "name": "Dog",
+   "mr": "कुत्रा",
+   "emoji": "🐶",
+   "level": 1,
+   "kind": "pet",
+   "group": "pet",
+   "say": "Woof woof!",
+   "clues": [
+    "Who says woof woof?"
+   ]
+  },
+  {
+   "id": "cat",
+   "name": "Cat",
+   "mr": "मांजर",
+   "emoji": "🐱",
+   "level": 1,
+   "kind": "pet",
+   "group": "pet",
+   "say": "Meow!",
+   "clues": [
+    "Who says meow?"
+   ]
+  },
+  {
+   "id": "rabbit",
+   "name": "Rabbit",
+   "mr": "ससा",
+   "emoji": "🐰",
+   "kind": "pet",
+   "group": "pet",
+   "say": "Hop hop!",
+   "clues": [
+    "Who has long ears and hops?"
+   ]
+  },
+  {
+   "id": "hen",
+   "name": "Hen",
+   "mr": "कोंबडी",
+   "emoji": "🐔",
+   "level": 1,
+   "kind": "bird",
+   "group": "farmbird",
+   "say": "Cluck cluck!",
+   "clues": [
+    "Who lays eggs for breakfast?"
+   ]
+  },
+  {
+   "id": "duck",
+   "name": "Duck",
+   "mr": "बदक",
+   "emoji": "🦆",
+   "level": 1,
+   "kind": "bird",
+   "group": "farmbird",
+   "say": "Quack quack!",
+   "clues": [
+    "Who says quack quack?"
+   ]
+  },
+  {
+   "id": "peacock",
+   "name": "Peacock",
+   "mr": "मोर",
+   "emoji": "🦚",
+   "kind": "bird",
+   "group": "prettybird",
+   "say": "Look at my feathers!",
+   "clues": [
+    "Who has big beautiful feathers?"
+   ]
+  },
+  {
+   "id": "parrot",
+   "name": "Parrot",
+   "mr": "पोपट",
+   "emoji": "🦜",
+   "kind": "bird",
+   "group": "prettybird",
+   "say": "Hello! Hello!",
+   "clues": [
+    "Who is green and can talk?"
+   ]
+  },
+  {
+   "id": "horse",
+   "name": "Horse",
+   "mr": "घोडा",
+   "emoji": "🐴",
+   "kind": "farm",
+   "group": "ride",
+   "say": "Neigh!",
+   "clues": [
+    "Who says neigh?"
+   ]
+  },
+  {
+   "id": "camel",
+   "name": "Camel",
+   "mr": "उंट",
+   "emoji": "🐪",
+   "kind": "wild",
+   "group": "ride",
+   "say": "I live in the desert!",
+   "clues": [
+    "Who has a hump on its back?"
+   ]
+  },
+  {
+   "id": "elephant",
+   "name": "Elephant",
+   "mr": "हत्ती",
+   "emoji": "🐘",
+   "level": 1,
+   "kind": "wild",
+   "group": "big",
+   "say": "Pa-woo!",
+   "clues": [
+    "Who has a long trunk?"
+   ]
+  },
+  {
+   "id": "tiger",
+   "name": "Tiger",
+   "mr": "वाघ",
+   "emoji": "🐯",
+   "level": 1,
+   "kind": "wild",
+   "group": "bigcat",
+   "say": "Grrr!",
+   "clues": [
+    "Who has orange and black stripes?"
+   ]
+  },
+  {
+   "id": "lion",
+   "name": "Lion",
+   "mr": "सिंह",
+   "emoji": "🦁",
+   "kind": "wild",
+   "group": "bigcat",
+   "say": "Roar!",
+   "clues": [
+    "Who is the king of the jungle?"
+   ]
+  },
+  {
+   "id": "monkey",
+   "name": "Monkey",
+   "mr": "माकड",
+   "emoji": "🐵",
+   "level": 1,
+   "kind": "wild",
+   "group": "big",
+   "say": "Ooh ooh aah aah!",
+   "clues": [
+    "Who loves bananas and swings on trees?"
+   ]
+  },
+  {
+   "id": "bear",
+   "name": "Bear",
+   "mr": "अस्वल",
+   "emoji": "🐻",
+   "kind": "wild",
+   "group": "big",
+   "say": "Grr, I love honey!",
+   "clues": [
+    "Who loves honey?"
+   ]
+  },
+  {
+   "id": "snake",
+   "name": "Snake",
+   "mr": "साप",
+   "emoji": "🐍",
+   "kind": "wild",
+   "group": "crawl",
+   "say": "Hissss!",
+   "clues": [
+    "Who says hiss and has no legs?"
+   ]
+  },
+  {
+   "id": "frog",
+   "name": "Frog",
+   "mr": "बेडूक",
+   "emoji": "🐸",
+   "kind": "water",
+   "group": "crawl",
+   "say": "Ribbit!",
+   "clues": [
+    "Who says ribbit?"
+   ]
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "mr": "मासा",
+   "emoji": "🐟",
+   "kind": "water",
+   "group": "crawl",
+   "say": "Blub blub!",
+   "clues": [
+    "Who lives in water and has fins?"
+   ]
+  }
+ ]
+}

@@ -37,6 +37,42 @@ CSS_BANNED = [
 ]
 
 
+# Emoji added after Emoji 11 (iOS 12.1) that are easy to reach for but will not show on the iPad.
+TOO_NEW_EMOJI = set("🟠🟡🟢🟣🟤🟥🟧🟨🟩🟦🟪🟫🛺🧃🧄🧅🫐🪁🪀🦣🦤🪶🦬🫏🪼🪺🦩🦥🦦🦨🧇🧆🧈🦪🧉🧊🛕🛻🪂🦮🪐🦭🫑🫒🫓🫔🫕🫖")
+
+
+def check_quiz():
+    out = []
+    for p in sorted((ROOT / "data" / "quiz").glob("*.json")):
+        name = p.relative_to(ROOT)
+        d = json.loads(p.read_text(encoding="utf-8"))
+        items = d.get("items", [])
+        ids = [i.get("id") for i in items]
+        if len(set(ids)) != len(ids):
+            out.append(f"{name}: duplicate item ids")
+        if sum(1 for i in items if i.get("level") == 1) < 2:
+            out.append(f"{name}: needs at least 2 items with \"level\": 1")
+        for i in items:
+            tag = f"{name} {i.get('id')}"
+            for key in ("id", "name", "mr"):
+                if not i.get(key):
+                    out.append(f"{tag}: missing {key}")
+            if sum(1 for k in ("emoji", "color", "shape") if i.get(k)) != 1:
+                out.append(f"{tag}: needs exactly one of emoji / color / shape")
+            for ch in (i.get("emoji", "") + i.get("like", "") + "".join(
+                    c.get("show", "") for c in i.get("clues", []) if isinstance(c, dict))):
+                if ch in TOO_NEW_EMOJI:
+                    out.append(f"{tag}: emoji {ch} is too new for iOS 12")
+            for c in i.get("clues", []):
+                if not (isinstance(c, str) or (isinstance(c, dict) and c.get("q"))):
+                    out.append(f"{tag}: clue must be text or {{\"q\": ...}}")
+            if i.get("clues") and i.get("kind"):
+                others = [o for o in items if o.get("kind") != i["kind"]]
+                if len(others) < 3:
+                    out.append(f"{tag}: fewer than 3 items of other kinds for clue questions")
+    return out
+
+
 def main():
     problems = []
 
@@ -50,7 +86,7 @@ def main():
     listed = set(re.findall(r"'([^']+)'", sw.split("var FILES")[1].split("];")[0]))
     files = [ROOT / f for f in SITE_FILES]
     for d in SITE_DIRS:
-        files += [p for p in (ROOT / d).rglob("*") if p.is_file() and p.name != ".DS_Store"]
+        files += [p for p in (ROOT / d).rglob("*") if p.is_file() and p.name != ".DS_Store" and p.suffix != ".md"]
     for p in files:
         rel = p.relative_to(ROOT).as_posix()
         if rel not in listed:
@@ -76,6 +112,8 @@ def main():
             for pat, why in CSS_BANNED:
                 if re.search(pat, line):
                     problems.append(f"{p.relative_to(ROOT)}:{n} uses {why}")
+
+    problems += check_quiz()
 
     if problems:
         print("\n".join(problems))

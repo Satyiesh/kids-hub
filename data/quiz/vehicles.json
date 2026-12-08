@@ -1,0 +1,206 @@
+{
+ "id": "vehicles",
+ "ask": "Find the {name}!",
+ "items": [
+  {
+   "id": "car",
+   "name": "Car",
+   "mr": "गाडी",
+   "emoji": "🚗",
+   "level": 1,
+   "kind": "road",
+   "group": "car",
+   "say": "Beep beep!",
+   "clues": [
+    "Which one has four wheels and takes us to school?"
+   ]
+  },
+  {
+   "id": "taxi",
+   "name": "Taxi",
+   "mr": "टॅक्सी",
+   "emoji": "🚕",
+   "kind": "road",
+   "group": "car",
+   "say": "Taxi! Taxi!",
+   "clues": [
+    "Which yellow car do we pay to ride in?"
+   ]
+  },
+  {
+   "id": "police",
+   "name": "Police car",
+   "mr": "पोलिसांची गाडी",
+   "emoji": "🚓",
+   "kind": "road",
+   "group": "car",
+   "say": "Wee-oo wee-oo!",
+   "clues": [
+    "Which one does the police use?"
+   ]
+  },
+  {
+   "id": "bus",
+   "name": "Bus",
+   "mr": "बस",
+   "emoji": "🚌",
+   "level": 1,
+   "kind": "road",
+   "group": "big",
+   "say": "Beep! All aboard!",
+   "clues": [
+    "Which big one carries lots of people on the road?"
+   ]
+  },
+  {
+   "id": "truck",
+   "name": "Truck",
+   "mr": "ट्रक",
+   "emoji": "🚚",
+   "level": 1,
+   "kind": "road",
+   "group": "big",
+   "say": "Honk honk!",
+   "clues": [
+    "Which one carries big heavy boxes?"
+   ]
+  },
+  {
+   "id": "tractor",
+   "name": "Tractor",
+   "mr": "ट्रॅक्टर",
+   "emoji": "🚜",
+   "kind": "road",
+   "group": "big",
+   "say": "Chug chug!",
+   "clues": [
+    "Which one does the farmer use?"
+   ]
+  },
+  {
+   "id": "ambulance",
+   "name": "Ambulance",
+   "mr": "रुग्णवाहिका",
+   "emoji": "🚑",
+   "kind": "road",
+   "group": "help",
+   "say": "Nee-naw nee-naw!",
+   "clues": [
+    "Which one helps sick people?"
+   ]
+  },
+  {
+   "id": "fireengine",
+   "name": "Fire engine",
+   "mr": "आगीचा बंब",
+   "emoji": "🚒",
+   "kind": "road",
+   "group": "help",
+   "say": "Nee-naw nee-naw!",
+   "clues": [
+    "Which one puts out fires?"
+   ]
+  },
+  {
+   "id": "bicycle",
+   "name": "Bicycle",
+   "mr": "सायकल",
+   "emoji": "🚲",
+   "level": 1,
+   "kind": "road",
+   "group": "twowheel",
+   "say": "Ring ring!",
+   "clues": [
+    "Which one has pedals?"
+   ]
+  },
+  {
+   "id": "scooter",
+   "name": "Scooter",
+   "mr": "स्कूटर",
+   "emoji": "🛵",
+   "level": 1,
+   "kind": "road",
+   "group": "twowheel",
+   "say": "Vroom!",
+   "clues": [
+    "Which one has two wheels and a motor?"
+   ]
+  },
+  {
+   "id": "motorbike",
+   "name": "Motorbike",
+   "mr": "मोटरसायकल",
+   "emoji": "🏍️",
+   "kind": "road",
+   "group": "twowheel",
+   "say": "Vroom vroom!",
+   "clues": [
+    "Which one has two wheels and goes very fast?"
+   ]
+  },
+  {
+   "id": "train",
+   "name": "Train",
+   "mr": "आगगाडी",
+   "emoji": "🚆",
+   "level": 1,
+   "kind": "rail",
+   "group": "long",
+   "say": "Choo choo!",
+   "clues": [
+    "Which one runs on tracks?"
+   ]
+  },
+  {
+   "id": "plane",
+   "name": "Aeroplane",
+   "mr": "विमान",
+   "emoji": "✈️",
+   "level": 1,
+   "kind": "air",
+   "group": "air",
+   "say": "Zoom! Up in the sky!",
+   "clues": [
+    "Which one flies with big wings?"
+   ]
+  },
+  {
+   "id": "helicopter",
+   "name": "Helicopter",
+   "mr": "हेलिकॉप्टर",
+   "emoji": "🚁",
+   "kind": "air",
+   "group": "air",
+   "say": "Whirr whirr!",
+   "clues": [
+    "Which one flies?"
+   ]
+  },
+  {
+   "id": "rocket",
+   "name": "Rocket",
+   "mr": "रॉकेट",
+   "emoji": "🚀",
+   "kind": "air",
+   "group": "air",
+   "say": "Three, two, one, blast off!",
+   "clues": [
+    "Which one goes to the moon?"
+   ]
+  },
+  {
+   "id": "boat",
+   "name": "Boat",
+   "mr": "होडी",
+   "emoji": "⛵️",
+   "level": 1,
+   "kind": "water",
+   "group": "water",
+   "say": "Splash!",
+   "clues": [
+    "Which one goes on water?"
+   ]
+  }
+ ]
+}

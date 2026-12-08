@@ -1,7 +1,7 @@
 /* Offline support. Network first (so updates show up as soon as she is online),
    falling back to the saved copy when there is no internet.
    When you add or rename a file, add it to FILES and bump CACHE. */
-var CACHE = 'kids-hub-v1';
+var CACHE = 'kids-hub-v2';
 var FILES = [
   './',
   'index.html',
@@ -15,13 +15,18 @@ var FILES = [
   'data/videos.json',
   'data/abc.json',
   'data/songs.json',
+  'data/numbers.json',
+  'data/quiz/colours.json', 'data/quiz/shapes.json', 'data/quiz/animals.json',
+  'data/quiz/foods.json', 'data/quiz/vehicles.json',
   'games/videos/', 'games/videos/index.html', 'games/videos/game.js',
   'games/draw/', 'games/draw/index.html', 'games/draw/game.js',
   'games/abc/', 'games/abc/index.html', 'games/abc/game.js',
   'games/count/', 'games/count/index.html', 'games/count/game.js',
   'games/memory/', 'games/memory/index.html', 'games/memory/game.js',
   'games/piano/', 'games/piano/index.html', 'games/piano/game.js',
-  'grownups/index.html', 'grownups/settings.js'
+  'games/quiz/', 'games/quiz/index.html', 'games/quiz/game.js',
+  'grownups/index.html', 'grownups/settings.js',
+  'grownups/marathi.html', 'grownups/marathi.js'
 ];
 var TIMEOUT_MS = 4000; // slow Wi-Fi: use the saved copy instead of waiting
 
