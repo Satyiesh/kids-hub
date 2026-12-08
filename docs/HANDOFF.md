@@ -36,3 +36,4 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 - Fixed: page arrows were ovals on iOS 12 (native button padding). Pushed as 930c62d, cache kids-hub-v2.1.
 - My Videos filled from official kids channels under the parent's standing approval (see AGENTS.md).
 - UI/UX grilling session ongoing: real-device review via QuickTime mirror (iPad camera source). The game screens still need capturing.
+- Testing note: while QuickTime mirrors the iPad, ALL iPad sound plays on the Mac (QuickTime volume slider), not on the iPad. Unplug or quit QuickTime to get sound back on the iPad.
