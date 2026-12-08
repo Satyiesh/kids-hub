@@ -29,7 +29,7 @@ body {
   overflow: hidden;
 }
 
-button { font: inherit; color: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; }
 
 .btn {
   border: 0;
@@ -377,7 +377,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
   -webkit-justify-content: space-between; justify-content: space-between;
 }
 .nav-arrow {
-  width: 13vmin; height: 13vmin; border-radius: 50%; border: 0;
+  /* iOS 12 adds its own button padding and lets flex items grow to fit
+     their content, which made these ovals; pin the size and centre the emoji. */
+  width: 13vmin; height: 13vmin; min-width: 13vmin; max-width: 13vmin;
+  -webkit-flex: none; flex: none; padding: 0; line-height: 1;
+  border-radius: 50%; border: 0; overflow: hidden;
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: center; justify-content: center;
   background: #fff; font-size: 7vmin;
   box-shadow: 0 1vmin 0 rgba(0, 0, 0, .12);
 }
