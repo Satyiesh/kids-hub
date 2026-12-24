@@ -46,6 +46,9 @@
   jobs.push(K.getJSON('data/numbers.json').then(function (d) {
     return ['🔢 Numbers (Count)', (d.mr || []).map(function (w, i) { return { en: String(i + 1), mr: w }; })];
   }));
+  jobs.push(K.getJSON('data/sketch.json').then(function (d) {
+    return ['🖌️ Sketch', (d.pictures || []).map(function (p) { return { item: { emoji: p.emoji }, en: p.name, mr: p.mr }; })];
+  }));
   Promise.all(jobs).then(function (sections) {
     sections.forEach(function (s) { section(s[0], s[1]); });
   }).catch(function () {

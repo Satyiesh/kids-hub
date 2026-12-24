@@ -6,7 +6,7 @@
 var K = (function () {
   'use strict';
 
-  var VERSION = '2.0.0';
+  var VERSION = '2.2.0';
 
   // Path from the current page back to the site root ("" on the hub, "../../" in a game).
   var me = document.currentScript;

@@ -12,3 +12,25 @@
 ## Review
 Everything above runs in a desktop browser with no console errors; `tools/check.py` passes.
 Not proven yet: behaviour on real iOS 12 Safari (voice, audio unlock, touch) and YouTube under Screen Time.
+
+# Sketch (branch `sketch`) - decided with the user 2026-12-24
+
+Decisions (user's words): "All three levels", "These 10 are good", "Paint it, then hint",
+"Add the gallery", "Own tile on page 2", "Yes Build it".
+- L1 colour to match: wrong colour still goes on, then a spoken hint; right colour glows after 2 misses on a part.
+- L2 trace: most of the line covered = done, then it fills with colour. L3 copy freehand: she taps the tick, always praised.
+- 10 pictures: balloon, sun, apple, fish, ice cream, flower, boat, car, house, butterfly.
+- Gallery: latest 20, on the iPad only, cleared only from Grown-ups.
+
+- [x] data/sketch.json (pictures as SVG paths) and checks in tools/check.py
+- [x] games/sketch: picker, three levels, gallery
+- [x] Tile, Grown-ups gallery row, Marathi word list, sw.js
+- [x] Test 10 pictures x 3 levels, portrait + landscape, offline
+- [ ] User OK, then push
+- [ ] Tracing with a real finger on the iPad
+
+### Review (2026-12-24)
+All 10 pictures finish at all 3 levels, portrait 768x1004 and landscape 1024x748, no errors, nothing off-screen or overlapping.
+Tested: wrong-colour hint, glow after 2 misses, Marathi, level up, back button during the celebration, touch input with a second
+finger, gallery limit of 20, storage cap, Grown-ups clear button, opening with the server stopped.
+Neat tracing counts towards moving up; scribbling finishes the picture but does not. Not proven: a real finger on iOS 12.

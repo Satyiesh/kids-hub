@@ -101,5 +101,19 @@
     }
   });
 
+  // Sketch gallery: only a grown-up can clear it
+  function showGallery() {
+    var n = K.load('sketchGallery', []).length;
+    $('galleryCount').textContent = n + ' of 20 kept on this iPad. When it is full, the oldest makes room for the newest.';
+    $('clearGallery').disabled = !n;
+  }
+  showGallery();
+  K.tap($('clearGallery'), function () {
+    if (window.confirm('Delete all her saved paintings? This cannot be undone.')) {
+      K.save('sketchGallery', []);
+      showGallery();
+    }
+  });
+
   $('ver').textContent = 'Kids Hub v' + K.VERSION;
 })();

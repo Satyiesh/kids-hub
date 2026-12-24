@@ -10,6 +10,7 @@ Plain HTML/CSS/ES5 JavaScript, no build step. Hosted on GitHub Pages; works offl
 | 🔤 ABC | Look: tap a letter, hear "A is for Apple". Play: find the letter | 1: 2 choices · 2: 3 choices · 3: picture → first letter |
 | 🦆 Count | How many? Tap each one to count along | 1: 1–5 · 2: 3–10 · 3: adding two groups (≤10) |
 | 🧠 Memory | Find the animal pairs | 1: 6 cards · 2: 8 · 3: 12 |
+| 🖌️ Sketch | Recreate a painting, 10 pictures; finished ones go in her gallery | Colour to match → trace the lines → copy freehand |
 | 🎹 Piano | 8 animal keys; songs play first, then the next key glows | – |
 
 **Levels move by themselves:** 4 of the last 5 right → level up; 0–1 right → level down.

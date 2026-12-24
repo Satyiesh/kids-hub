@@ -1,0 +1,176 @@
+{
+ "_help": "Sketch pictures, easiest first, drawn on a 100 x 100 square. parts = areas to colour, bottom layer first; colour = an id from data/quiz/colours.json that is also in palette; many = the name is a plural (Can you make THEM red?); trace: false = skip this part at level 2; lines = details that are never coloured.",
+ "palette": [
+  "red",
+  "orange",
+  "yellow",
+  "green",
+  "blue",
+  "purple",
+  "pink",
+  "black"
+ ],
+ "pictures": [
+  {
+   "id": "balloon",
+   "name": "Balloon",
+   "say": "a balloon",
+   "mr": "फुगा",
+   "emoji": "🎈",
+   "parts": [
+    { "name": "balloon", "colour": "red", "d": "M50 6 C72 6 82 22 82 38 C82 56 66 70 50 73 C34 70 18 56 18 38 C18 22 28 6 50 6Z" },
+    { "name": "knot", "colour": "yellow", "d": "M50 71 L62 86 L38 86Z" }
+   ],
+   "lines": [
+    "M50 86 C44 90 56 93 50 98",
+    "M31 34 C31 25 36 19 43 17"
+   ]
+  },
+  {
+   "id": "sun",
+   "name": "Sun",
+   "say": "a sun",
+   "mr": "सूर्य",
+   "emoji": "☀️",
+   "parts": [
+    { "name": "rays", "colour": "orange", "d": "M50 4 L59.3 21.5 L77 12.8 L74.3 32.4 L93.7 35.8 L80 50 L93.7 64.2 L74.3 67.6 L77 87.2 L59.3 78.5 L50 96 L40.7 78.5 L23 87.2 L25.7 67.6 L6.3 64.2 L20 50 L6.3 35.8 L25.7 32.4 L23 12.8 L40.7 21.5Z", "many": true },
+    { "name": "face", "colour": "yellow", "d": "M25 50 a25 25 0 1 0 50 0 a25 25 0 1 0 -50 0Z" }
+   ],
+   "lines": [
+    "M42 45 L42 47",
+    "M58 45 L58 47",
+    "M40 56 C44 63 56 63 60 56"
+   ]
+  },
+  {
+   "id": "apple",
+   "name": "Apple",
+   "say": "an apple",
+   "mr": "सफरचंद",
+   "emoji": "🍎",
+   "parts": [
+    { "name": "stem", "colour": "black", "d": "M45 34 C45 24 46 16 51 8 L60 11 C56 18 55 25 55 34Z" },
+    { "name": "apple", "colour": "red", "d": "M50 31 C60 22 86 23 87 49 C88 72 70 94 58 93 C54 92 52 91 50 91 C48 91 46 92 42 93 C30 94 12 72 13 49 C14 23 40 22 50 31Z" },
+    { "name": "leaf", "colour": "green", "d": "M57 22 C62 7 78 4 91 8 C88 22 73 30 57 22Z" }
+   ],
+   "lines": [
+    "M24 52 C23 44 26 38 32 35"
+   ]
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "say": "a fish",
+   "mr": "मासा",
+   "emoji": "🐟",
+   "parts": [
+    { "name": "tail", "colour": "yellow", "d": "M66 52 L94 28 C89 44 89 60 94 76Z" },
+    { "name": "fin", "colour": "red", "d": "M30 34 C36 12 58 10 64 36Z" },
+    { "name": "body", "colour": "orange", "d": "M6 52 C18 24 56 20 74 52 C56 84 18 80 6 52Z" }
+   ],
+   "lines": [
+    "M23 46 L23 48",
+    "M9 55 C14 60 19 60 22 58",
+    "M42 42 C49 48 49 58 42 64"
+   ]
+  },
+  {
+   "id": "icecream",
+   "name": "Ice cream",
+   "say": "an ice cream",
+   "mr": "आईस्क्रीम",
+   "emoji": "🍦",
+   "parts": [
+    { "name": "cone", "colour": "orange", "d": "M27 50 L73 50 L50 97Z" },
+    { "name": "cherry", "colour": "red", "d": "M41 13 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0Z" },
+    { "name": "scoop", "colour": "pink", "d": "M23 50 C16 28 34 19 50 19 C66 19 84 28 77 50 C73 58 64 58 59 51 C56 60 44 60 41 51 C36 58 27 58 23 50Z" }
+   ],
+   "lines": [
+    "M36 66 L57 80",
+    "M64 66 L43 80"
+   ]
+  },
+  {
+   "id": "flower",
+   "name": "Flower",
+   "say": "a flower",
+   "mr": "फूल",
+   "emoji": "🌸",
+   "parts": [
+    { "name": "stem", "colour": "green", "d": "M46 50 L54 50 L54 97 L46 97Z" },
+    { "name": "leaves", "colour": "green", "d": "M54 86 C60 68 76 64 90 68 C86 84 70 92 54 86Z M 46 86 C 40 68 24 64 10 68 C 14 84 30 92 46 86Z", "many": true },
+    { "name": "petals", "colour": "pink", "d": "M37.7 11.7 A13 13 0 0 1 62.3 11.7 A13 13 0 0 1 74.6 33 A13 13 0 0 1 62.3 54.3 A13 13 0 0 1 37.7 54.3 A13 13 0 0 1 25.4 33 A13 13 0 0 1 37.7 11.7Z", "many": true },
+    { "name": "middle", "colour": "yellow", "d": "M39 33 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0Z" }
+   ],
+   "lines": []
+  },
+  {
+   "id": "boat",
+   "name": "Boat",
+   "say": "a boat",
+   "mr": "होडी",
+   "emoji": "⛵️",
+   "parts": [
+    { "name": "big sail", "colour": "yellow", "d": "M52 8 C70 22 82 42 84 62 L52 62Z" },
+    { "name": "small sail", "colour": "orange", "d": "M45 18 L45 62 L17 62 C20 46 30 30 45 18Z" },
+    { "name": "boat", "colour": "red", "d": "M10 68 L90 68 C88 80 82 88 76 92 L24 92 C18 88 12 80 10 68Z" },
+    { "name": "sea", "colour": "blue", "d": "M2 86 C10 78 18 78 26 86 C34 94 42 94 50 86 C58 78 66 78 74 86 C82 94 90 92 98 84 L98 98 L2 98Z", "trace": false }
+   ],
+   "lines": [
+    "M48.5 6 L48.5 68"
+   ]
+  },
+  {
+   "id": "car",
+   "name": "Car",
+   "say": "a car",
+   "mr": "गाडी",
+   "emoji": "🚗",
+   "parts": [
+    { "name": "car", "colour": "red", "d": "M5 74 L5 56 C5 49 12 47 22 46 L33 27 C35 23 38 22 42 22 L62 22 C67 22 69 24 71 28 L80 46 C91 47 95 51 95 58 L95 74Z" },
+    { "name": "window", "colour": "blue", "d": "M33 46 L41 31 L62 31 L70 46Z" },
+    { "name": "light", "colour": "yellow", "d": "M81.5 57 a5.5 5.5 0 1 0 11 0 a5.5 5.5 0 1 0 -11 0Z", "trace": false },
+    { "name": "wheels", "colour": "black", "d": "M16 74 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0Z M60 74 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0Z", "many": true }
+   ],
+   "lines": [
+    "M51.5 31 L51.5 46"
+   ]
+  },
+  {
+   "id": "house",
+   "name": "House",
+   "say": "a house",
+   "mr": "घर",
+   "emoji": "🏠",
+   "parts": [
+    { "name": "chimney", "colour": "black", "d": "M68 12 L81 12 L81 44 L68 44Z", "trace": false },
+    { "name": "walls", "colour": "yellow", "d": "M17 46 L83 46 L83 95 L17 95Z", "many": true },
+    { "name": "roof", "colour": "red", "d": "M6 49 L50 9 L94 49Z" },
+    { "name": "windows", "colour": "blue", "d": "M22 57 L36 57 L36 72 L22 72Z M64 57 L78 57 L78 72 L64 72Z", "many": true, "trace": false },
+    { "name": "door", "colour": "green", "d": "M42 95 L42 67 C42 58 58 58 58 67 L58 95Z" }
+   ],
+   "lines": [
+    "M54 78 L54 79"
+   ]
+  },
+  {
+   "id": "butterfly",
+   "name": "Butterfly",
+   "say": "a butterfly",
+   "mr": "फुलपाखरू",
+   "emoji": "🦋",
+   "parts": [
+    { "name": "top wings", "colour": "purple", "d": "M49 50 C42 16 10 6 6 26 C2 46 28 56 49 50Z M 51 50 C 58 16 90 6 94 26 C 98 46 72 56 51 50Z", "many": true },
+    { "name": "bottom wings", "colour": "pink", "d": "M49 50 C28 50 12 62 18 78 C24 94 46 82 49 50Z M 51 50 C 72 50 88 62 82 78 C 76 94 54 82 51 50Z", "many": true },
+    { "name": "top spots", "colour": "yellow", "d": "M15.5 31 a7.5 7.5 0 1 0 15 0 a7.5 7.5 0 1 0 -15 0Z M69.5 31 a7.5 7.5 0 1 0 15 0 a7.5 7.5 0 1 0 -15 0Z", "many": true, "trace": false },
+    { "name": "bottom spots", "colour": "orange", "d": "M24.5 70 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0Z M62.5 70 a6.5 6.5 0 1 0 13 0 a6.5 6.5 0 1 0 -13 0Z", "many": true, "trace": false },
+    { "name": "body", "colour": "blue", "d": "M50 32 C57 34 57 82 50 88 C43 82 43 34 50 32Z" },
+    { "name": "head", "colour": "red", "d": "M42.5 28 a7.5 7.5 0 1 0 15 0 a7.5 7.5 0 1 0 -15 0Z", "trace": false }
+   ],
+   "lines": [
+    "M47 21 C45 13 40 10 36 9",
+    "M53 21 C55 13 60 10 64 9"
+   ]
+  }
+ ]
+}

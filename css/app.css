@@ -395,3 +395,54 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: non
 @-webkit-keyframes nudge { 0%, 100% { -webkit-transform: translateX(0); } 50% { -webkit-transform: translateX(1.6vmin); } }
 @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1.6vmin); } }
 .gu .row .pic { font-size: 30px; margin-right: 6px; }
+
+/* ---------- Sketch ---------- */
+.sk-grid {
+  position: absolute; top: var(--top); left: 0; right: 0; bottom: 0;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 24vmin; grid-gap: 2.5vmin;
+  padding: 1vmin 4vmin 4vmin;
+}
+@media (orientation: portrait) { .sk-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 25vmin; } }
+.sk-card { padding: 2vmin; border-radius: 4vmin; }
+.sk-card svg { display: block; width: 100%; height: 100%; }
+.sk-open { font-size: 15vmin; line-height: 1; background: var(--yellow); }
+.sk-gallery .sk-card { border: 1.4vmin solid #ffc078; border-radius: 2.5vmin; padding: 1vmin; }
+.sk-easel {
+  position: absolute; top: var(--top); left: 2.5vmin; right: 2.5vmin; bottom: 16vmin;
+  display: -webkit-flex; display: flex;
+  -webkit-flex-direction: column; flex-direction: column;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: space-between; justify-content: space-between;
+}
+.sk-easel.wide { -webkit-flex-direction: row; flex-direction: row; -webkit-justify-content: space-evenly; justify-content: space-evenly; }
+.sk-easel.tall { bottom: 3vmin; } /* no palette below */
+.sk-model { -webkit-flex: none; flex: none; padding: 1vmin; border-radius: 3vmin; }
+.sk-model svg { display: block; width: 100%; height: 100%; }
+.sk-stage {
+  -webkit-flex: none; flex: none; position: relative; overflow: hidden;
+  background: #fff; border-radius: 4vmin; box-shadow: 0 1vmin 0 rgba(0, 0, 0, .08); touch-action: none;
+}
+.sk-stage svg, .sk-stage canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.sk-stage .line, .sk-model svg, .sk-card svg { pointer-events: none; }
+.sk-stage .guide { stroke: #ddd3ea; stroke-width: 6; }
+.sk-here { fill: #37b24d; stroke: #fff; stroke-width: 1; -webkit-animation: sk-blink .6s infinite alternate; animation: sk-blink .6s infinite alternate; }
+.sk-reveal { opacity: 0; -webkit-transition: opacity .8s; transition: opacity .8s; }
+.sk-stage.done .sk-reveal { opacity: 1; }
+.sk-stage.done .guide { stroke: none; }
+.sk-wiggle { -webkit-animation: sk-wiggle .35s 3; animation: sk-wiggle .35s 3; }
+.sk-glow { -webkit-animation: sk-glow .6s infinite alternate; animation: sk-glow .6s infinite alternate; }
+.sk-tools {
+  position: fixed; top: 2.5vmin; left: 30vmin; right: 2.5vmin; height: 12vmin; z-index: 45;
+  display: -webkit-flex; display: flex;
+  -webkit-justify-content: flex-end; justify-content: flex-end;
+}
+.sk-ok { background: #d3f9d8; min-width: 18vmin; }
+.sk-frame { width: 78vmin; height: 78vmin; padding: 3vmin; background: #fff; border: 3vmin solid #ffc078; border-radius: 4vmin; -webkit-animation: zoomin .3s; animation: zoomin .3s; }
+.sk-frame svg { display: block; width: 100%; height: 100%; }
+@-webkit-keyframes sk-blink { from { opacity: 1; } to { opacity: .35; } }
+@keyframes sk-blink { from { opacity: 1; } to { opacity: .35; } }
+@-webkit-keyframes sk-wiggle { 0%, 100% { -webkit-transform: translateX(0); } 25% { -webkit-transform: translateX(-5px); } 75% { -webkit-transform: translateX(5px); } }
+@keyframes sk-wiggle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@-webkit-keyframes sk-glow { from { box-shadow: 0 0 0 .9vmin #ffd43b; } to { box-shadow: 0 0 0 1.4vmin #ffd43b, 0 0 4vmin 2vmin #ffd43b; } }
+@keyframes sk-glow { from { box-shadow: 0 0 0 .9vmin #ffd43b; } to { box-shadow: 0 0 0 1.4vmin #ffd43b, 0 0 4vmin 2vmin #ffd43b; } }

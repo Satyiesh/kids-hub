@@ -73,6 +73,33 @@ def check_quiz():
     return out
 
 
+def check_sketch():
+    out = []
+    name = "data/sketch.json"
+    d = json.loads((ROOT / name).read_text(encoding="utf-8"))
+    colours = {c["id"] for c in json.loads((ROOT / "data/quiz/colours.json").read_text(encoding="utf-8"))["items"]}
+    palette = d.get("palette", [])
+    out += [f"{name}: palette colour {c} is not in colours.json" for c in palette if c not in colours]
+    ids = [p.get("id") for p in d.get("pictures", [])]
+    if len(set(ids)) != len(ids):
+        out.append(f"{name}: duplicate picture ids")
+    for p in d.get("pictures", []):
+        tag = f"{name} {p.get('id')}"
+        out += [f"{tag}: missing {k}" for k in ("id", "name", "say", "mr", "emoji", "parts") if not p.get(k)]
+        if not isinstance(p.get("lines"), list):
+            out.append(f"{tag}: lines must be a list (it can be empty)")
+        if any(ch in TOO_NEW_EMOJI for ch in p.get("emoji", "")):
+            out.append(f"{tag}: emoji is too new for iOS 12")
+        if all(q.get("trace") is False for q in p.get("parts", [])):
+            out.append(f"{tag}: nothing to trace at level 2")
+        for q in p.get("parts", []):
+            if not q.get("name") or not str(q.get("d", "")).startswith("M"):
+                out.append(f"{tag}: every part needs a name and a path d")
+            if q.get("colour") not in palette:
+                out.append(f"{tag} {q.get('name')}: colour {q.get('colour')} is not in the palette")
+    return out
+
+
 def main():
     problems = []
 
@@ -114,6 +141,7 @@ def main():
                     problems.append(f"{p.relative_to(ROOT)}:{n} uses {why}")
 
     problems += check_quiz()
+    problems += check_sketch()
 
     if problems:
         print("\n".join(problems))
