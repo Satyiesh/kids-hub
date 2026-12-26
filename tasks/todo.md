@@ -26,7 +26,7 @@ Decisions (user's words): "All three levels", "These 10 are good", "Paint it, th
 - [x] games/sketch: picker, three levels, gallery
 - [x] Tile, Grown-ups gallery row, Marathi word list, sw.js
 - [x] Test 10 pictures x 3 levels, portrait + landscape, offline
-- [ ] User OK, then push
+- [x] User OK 2026-12-26 ("Yes, push it live"), merged to `main` and pushed
 - [ ] Tracing with a real finger on the iPad
 
 ### Review (2026-12-24)

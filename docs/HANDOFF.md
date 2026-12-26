@@ -38,9 +38,9 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 - UI/UX grilling session ongoing: real-device review via QuickTime mirror (iPad camera source). The game screens still need capturing.
 - Testing note: while QuickTime mirrors the iPad, ALL iPad sound plays on the Mac (QuickTime volume slider), not on the iPad. Unplug or quit QuickTime to get sound back on the iPad.
 
-## 2026-12-24 Sketch (branch `sketch`, NOT pushed or live yet)
+## 2026-12-24 Sketch (merged to `main` and pushed 2026-12-26, cache kids-hub-v2.2)
 - New tile on page 2. L1 colour to match, L2 trace, L3 copy freehand; gallery of the latest 20 paintings (`kidshub.sketchGallery`, on the device only).
 - Code `games/sketch/game.js`; pictures `data/sketch.json` (format in its `_help`; colours by id from `data/quiz/colours.json`). Add a picture = data only; `tools/check.py` validates it.
 - Decisions and test results: `tasks/todo.md`, section "Sketch".
-- Next: user OK, then merge to `main` and push (ask first, the repo is public). Then on the iPad: try tracing with a real finger. If it is too strict or too easy, change `REACH` / `NEAT` at the top of game.js.
+- User approved going live on 2026-12-26 ("Yes, push it live"). Next, on the iPad: check the sound and try tracing with a real finger. If it is too strict or too easy, change `REACH` / `NEAT` at the top of game.js.
 - Family to check the new Marathi words on the Check words page (Sketch section).
