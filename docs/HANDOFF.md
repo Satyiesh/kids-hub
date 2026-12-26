@@ -45,9 +45,9 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 - User approved going live on 2026-12-26 ("Yes, push it live"). Next, on the iPad: check the sound and try tracing with a real finger. If it is too strict or too easy, change `REACH` / `NEAT` at the top of game.js.
 - Family to check the new Marathi words on the Check words page (Sketch section).
 
-## 2026-12-26 Ten more Sketch pictures (branch `sketch-more-pictures`, NOT pushed or live yet)
+## 2026-12-26 Ten more Sketch pictures (merged to `main` and pushed 2026-12-26, cache kids-hub-v2.3)
 - User: "More pictures", then "Build these 10": moon and star, strawberry, ladybird, duck, rainbow, cat, umbrella, birthday cake, rocket, train.
 - Picker shows 10 per page (`PER_PAGE` in game.js) with the home screen's arrows, dots and swipe in the top bar. It remembers the page. More pictures in `data/sketch.json` add pages by themselves.
 - Swipe moved from hub.js to `K.swipe` in core.js, used by both. Version 2.3.0, cache kids-hub-v2.3.
-- Next: user OK, then merge to `main` and push (ask first, the repo is public).
-- OPEN, not designed yet: user wrote "i also want her to train on sketching". Settle what the training is with the user before building.
+- User approved going live on 2026-12-26 ("Yes, push it live").
+- OPEN, not designed yet: user wrote "i also want her to train on sketching". Claude suggested "Learn to draw": (1) trace then draw lines and shapes, (2) draw a picture step by step, one piece at a time. Not agreed yet; settle it with the user, one question at a time, before building.

@@ -41,7 +41,7 @@ Decisions (user's words): "More pictures", "Build these 10". Two pages of 10, ga
 - [x] 10 pictures in data/sketch.json; Marathi names match the quizzes where the same thing appears
 - [x] Two-page picker with arrows, dots and swipe
 - [x] Test 20 pictures x 3 levels, portrait + landscape, offline
-- [ ] User OK, then push
+- [x] User OK 2026-12-26 ("Yes, push it live"), merged to `main` and pushed
 
 ### Review (2026-12-26)
 All 20 finish at all 3 levels at 768x1004 and 1024x748, no errors, nothing off-screen, no scrolling needed. Scribbling at level 2
