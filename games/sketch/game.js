@@ -6,7 +6,7 @@
    All shapes and finger strokes use a 100 x 100 square, so they fit any screen size. */
 (function () {
   'use strict';
-  var ID = 'sketch', MAX = 3, KEEP = 20;
+  var ID = 'sketch', MAX = 3, KEEP = 20, PER_PAGE = 10;
   var INK = '#3b2f4a';
   var REACH = 7;        // how far from a line still counts as on it (level 2)
   var NEAT = 5;         // how far the finger may stray and still be neat tracing
@@ -16,6 +16,7 @@
   var pictures = [], palette = [], colours = {};
   var round = 0; // goes up on every new screen, so late timers from an old one are ignored
   var relayout = null;
+  var page = 0; // page of pictures; kept, so she comes back to where she was
 
   Promise.all([K.getJSON('data/sketch.json'), K.getJSON('data/quiz/colours.json')]).then(function (r) {
     r[1].items.forEach(function (c) { colours[c.id] = c; });
@@ -38,7 +39,7 @@
   function picker() {
     screen(null);
     var grid = K.el('div', 'sk-grid');
-    pictures.forEach(function (p) {
+    pictures.slice(page * PER_PAGE, (page + 1) * PER_PAGE).forEach(function (p) {
       var b = K.el('button', 'btn sk-card', painting(p));
       b.setAttribute('aria-label', p.name);
       K.tap(b, function () { K.sfx.pop(); start(p); });
@@ -49,6 +50,37 @@
     K.tap(g, function () { K.sfx.pop(); K.speak('Your paintings!'); gallery(); });
     grid.appendChild(g);
     app.appendChild(grid);
+    var pages = Math.ceil(pictures.length / PER_PAGE);
+    if (pages > 1) pager(grid, pages);
+  }
+
+  // Same arrows, dots and swipe as the home screen, in the top bar.
+  function pager(grid, pages) {
+    var bar = K.el('div', 'sk-pages');
+    function turn(dir) {
+      if (page + dir < 0 || page + dir >= pages) return;
+      page += dir;
+      if (dir > 0) K.save('sketchPagerUses', K.load('sketchPagerUses', 0) + 1);
+      K.sfx.pop();
+      K.speak(dir > 0 ? 'More pictures!' : 'Back!');
+      picker();
+    }
+    function arrow(dir, icon, name) {
+      var b = K.el('button', 'nav-arrow', icon);
+      b.setAttribute('aria-label', name);
+      b.classList.toggle('off', page + dir < 0 || page + dir >= pages);
+      // The arrow wiggles until she has found the second page a few times.
+      b.classList.toggle('hint', dir > 0 && K.load('sketchPagerUses', 0) < 5);
+      K.tap(b, function () { turn(dir); });
+      return b;
+    }
+    var dots = K.el('div', 'dots');
+    for (var i = 0; i < pages; i++) dots.appendChild(K.el('span', i === page ? 'on' : ''));
+    bar.appendChild(arrow(-1, '⬅️', 'Back'));
+    bar.appendChild(dots);
+    bar.appendChild(arrow(1, '➡️', 'More pictures'));
+    app.appendChild(bar);
+    K.swipe(grid, turn);
   }
 
   function start(p) {

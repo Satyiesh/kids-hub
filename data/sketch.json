@@ -171,6 +171,169 @@
     "M47 21 C45 13 40 10 36 9",
     "M53 21 C55 13 60 10 64 9"
    ]
+  },
+  {
+   "id": "moon",
+   "name": "Moon and star",
+   "say": "a moon and a star",
+   "mr": "चंद्र आणि तारा",
+   "emoji": "🌙",
+   "parts": [
+    { "name": "moon", "colour": "yellow", "d": "M56 6 C28 4 6 26 6 52 C6 78 28 97 54 94 C68 92 79 85 85 75 C60 81 38 66 38 43 C38 27 45 14 56 6Z" },
+    { "name": "star", "colour": "orange", "d": "M75.0 17.0 L80.3 29.7 L94.0 30.8 L83.6 39.8 L86.8 53.2 L75.0 46.0 L63.2 53.2 L66.4 39.8 L56.0 30.8 L69.7 29.7Z" }
+   ],
+   "lines": [
+    "M22 46 L22 48",
+    "M18 62 C22 67 28 68 33 66"
+   ]
+  },
+  {
+   "id": "strawberry",
+   "name": "Strawberry",
+   "say": "a strawberry",
+   "mr": "स्ट्रॉबेरी",
+   "emoji": "🍓",
+   "parts": [
+    { "name": "berry", "colour": "red", "d": "M50 24 C66 12 90 20 88 44 C86 68 66 88 50 96 C34 88 14 68 12 44 C10 20 34 12 50 24Z" },
+    { "name": "leaves", "colour": "green", "d": "M50 6 C54 10 56 14 56 18 C64 12 74 12 82 18 C76 28 68 32 60 30 C58 36 54 40 50 42 C46 40 42 36 40 30 C32 32 24 28 18 18 C26 12 36 12 44 18 C44 14 46 10 50 6Z", "many": true },
+    { "name": "seeds", "colour": "yellow", "d": "M22.5 44 a4.5 6 0 1 0 9 0 a4.5 6 0 1 0 -9 0Z M68.5 44 a4.5 6 0 1 0 9 0 a4.5 6 0 1 0 -9 0Z M33.5 60 a4.5 6 0 1 0 9 0 a4.5 6 0 1 0 -9 0Z M57.5 60 a4.5 6 0 1 0 9 0 a4.5 6 0 1 0 -9 0Z M45.5 78 a4.5 6 0 1 0 9 0 a4.5 6 0 1 0 -9 0Z", "many": true, "trace": false }
+   ],
+   "lines": []
+  },
+  {
+   "id": "ladybird",
+   "name": "Ladybird",
+   "say": "a ladybird",
+   "mr": "लेडीबग",
+   "emoji": "🐞",
+   "parts": [
+    { "name": "head", "colour": "black", "d": "M28 32 C28 8 72 8 72 32 L72 40 L28 40Z" },
+    { "name": "wings", "colour": "red", "d": "M12 60 a38 35 0 1 0 76 0 a38 35 0 1 0 -76 0Z", "many": true },
+    { "name": "spots", "colour": "black", "d": "M24 50 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M62 50 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M27 73 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z M59 73 a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0Z", "many": true, "trace": false }
+   ],
+   "lines": [
+    "M50 25 L50 95",
+    "M40 15 C38 9 34 6 29 5",
+    "M60 15 C62 9 66 6 71 5"
+   ]
+  },
+  {
+   "id": "duck",
+   "name": "Duck",
+   "say": "a duck",
+   "mr": "बदक",
+   "emoji": "🦆",
+   "parts": [
+    { "name": "beak", "colour": "orange", "d": "M24 25 C16 25 8 28 3 33 C9 40 18 42 26 40Z" },
+    { "name": "duck", "colour": "yellow", "d": "M27 48 C14 38 16 10 39 10 C60 10 64 32 53 46 C60 53 70 52 78 46 C84 42 89 37 95 34 C99 58 90 88 62 88 L38 88 C12 88 10 62 27 48Z" },
+    { "name": "water", "colour": "blue", "d": "M2 84 C10 76 18 76 26 84 C34 92 42 92 50 84 C58 76 66 76 74 84 C82 92 90 90 98 82 L98 98 L2 98Z", "trace": false }
+   ],
+   "lines": [
+    "M34 26 L34 28",
+    "M46 62 C52 76 70 76 78 60"
+   ]
+  },
+  {
+   "id": "rainbow",
+   "name": "Rainbow",
+   "say": "a rainbow",
+   "mr": "इंद्रधनुष्य",
+   "emoji": "🌈",
+   "parts": [
+    { "name": "band", "colour": "red", "d": "M2 74 A48 48 0 0 1 98 74 L89.5 74 A39.5 39.5 0 0 0 10.5 74Z" },
+    { "name": "band", "colour": "yellow", "d": "M10.5 74 A39.5 39.5 0 0 1 89.5 74 L81 74 A31 31 0 0 0 19 74Z", "trace": false },
+    { "name": "band", "colour": "green", "d": "M19 74 A31 31 0 0 1 81 74 L72.5 74 A22.5 22.5 0 0 0 27.5 74Z" },
+    { "name": "band", "colour": "blue", "d": "M27.5 74 A22.5 22.5 0 0 1 72.5 74 L64 74 A14 14 0 0 0 36 74Z", "trace": false },
+    { "name": "band", "colour": "purple", "d": "M36 74 A14 14 0 0 1 64 74 L55 74 A5 5 0 0 0 45 74Z", "trace": false }
+   ],
+   "lines": []
+  },
+  {
+   "id": "cat",
+   "name": "Cat",
+   "say": "a cat",
+   "mr": "मांजर",
+   "emoji": "🐱",
+   "parts": [
+    { "name": "face", "colour": "orange", "d": "M13 7 L37 23 C45 20 55 20 63 23 L87 7 C92 24 94 40 92 54 C90 80 71 95 50 95 C29 95 10 80 8 54 C6 40 8 24 13 7Z" },
+    { "name": "ears", "colour": "pink", "d": "M18 18 L32 28 C25 32 20 37 16 43 C15 34 16 26 18 18Z M82 18 L68 28 C75 32 80 37 84 43 C85 34 84 26 82 18Z", "many": true },
+    { "name": "eyes", "colour": "black", "d": "M27 52 a6 7.5 0 1 0 12 0 a6 7.5 0 1 0 -12 0Z M61 52 a6 7.5 0 1 0 12 0 a6 7.5 0 1 0 -12 0Z", "many": true, "trace": false },
+    { "name": "nose", "colour": "pink", "d": "M41 63 C46 61 54 61 59 63 C58 69 54 73 50 74 C46 73 42 69 41 63Z", "trace": false }
+   ],
+   "lines": [
+    "M50 74 C50 84 38 86 35 79",
+    "M50 74 C50 84 62 86 65 79",
+    "M25 68 L4 63",
+    "M25 74 L5 78",
+    "M75 68 L96 63",
+    "M75 74 L95 78"
+   ]
+  },
+  {
+   "id": "umbrella",
+   "name": "Umbrella",
+   "say": "an umbrella",
+   "mr": "छत्री",
+   "emoji": "☂️",
+   "parts": [
+    { "name": "handle", "colour": "black", "d": "M46 46 L54 46 L54 82 C54 99 27 99 27 82 L35 82 C35 89 46 89 46 82Z" },
+    { "name": "stripe", "colour": "red", "d": "M50 11 C24 11 4 30 4 55 C12 47 26 47 34 55 C34 38 40 22 50 11Z" },
+    { "name": "stripe", "colour": "yellow", "d": "M50 11 C40 22 34 38 34 55 C42 47 58 47 66 55 C66 38 60 22 50 11Z", "trace": false },
+    { "name": "stripe", "colour": "blue", "d": "M50 11 C76 11 96 30 96 55 C88 47 74 47 66 55 C66 38 60 22 50 11Z" }
+   ],
+   "lines": [
+    "M50 11 L50 4"
+   ]
+  },
+  {
+   "id": "cake",
+   "name": "Birthday cake",
+   "say": "a birthday cake",
+   "mr": "वाढदिवसाचा केक",
+   "emoji": "🎂",
+   "parts": [
+    { "name": "candles", "colour": "blue", "d": "M22.5 22 L31.5 22 L31.5 44 L22.5 44Z M45.5 22 L54.5 22 L54.5 44 L45.5 44Z M68.5 22 L77.5 22 L77.5 44 L68.5 44Z", "many": true, "trace": false },
+    { "name": "cake", "colour": "yellow", "d": "M13 50 L87 50 L87 93 L13 93Z" },
+    { "name": "icing", "colour": "pink", "d": "M10 52 C10 43 17 40 26 40 L74 40 C83 40 90 43 90 52 C90 65 77 66 74 57 C71 69 61 69 58 57 C55 69 45 69 42 57 C39 69 29 69 26 57 C23 66 10 65 10 52Z" },
+    { "name": "flames", "colour": "orange", "d": "M27 3 C30 9 33 12 32.5 16 C31 22 23 22 21.5 16 C21 12 24 9 27 3Z M50 3 C53 9 56 12 55.5 16 C54 22 46 22 44.5 16 C44 12 47 9 50 3Z M73 3 C76 9 79 12 78.5 16 C77 22 69 22 67.5 16 C67 12 70 9 73 3Z", "many": true, "trace": false }
+   ],
+   "lines": [
+    "M5 94 L95 94"
+   ]
+  },
+  {
+   "id": "rocket",
+   "name": "Rocket",
+   "say": "a rocket",
+   "mr": "रॉकेट",
+   "emoji": "🚀",
+   "parts": [
+    { "name": "fire", "colour": "orange", "d": "M38 74 L62 74 C64 86 56 90 50 99 C44 90 36 86 38 74Z" },
+    { "name": "fins", "colour": "red", "d": "M34 50 C22 57 13 68 12 86 C20 79 28 76 38 77Z M66 50 C78 57 87 68 88 86 C80 79 72 76 62 77Z", "many": true },
+    { "name": "rocket", "colour": "blue", "d": "M35 32 L65 32 C70 48 70 63 64 78 L36 78 C30 63 30 48 35 32Z" },
+    { "name": "nose", "colour": "red", "d": "M35 32 C38 19 43 10 50 2 C57 10 62 19 65 32Z" },
+    { "name": "window", "colour": "yellow", "d": "M41 51 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0Z", "trace": false }
+   ],
+   "lines": []
+  },
+  {
+   "id": "train",
+   "name": "Train",
+   "say": "a train",
+   "mr": "आगगाडी",
+   "emoji": "🚂",
+   "parts": [
+    { "name": "funnel", "colour": "yellow", "d": "M65 46 L68 30 L62 17 L88 17 L82 30 L85 46Z" },
+    { "name": "engine", "colour": "green", "d": "M38 44 L82 44 C92 44 95 50 95 58 L95 78 L38 78Z" },
+    { "name": "cab", "colour": "red", "d": "M8 18 L42 18 L42 78 L8 78Z" },
+    { "name": "window", "colour": "blue", "d": "M15 28 L35 28 L35 48 L15 48Z", "trace": false },
+    { "name": "wheels", "colour": "black", "d": "M11 80 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0Z M39 80 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0Z M67 80 a11 11 0 1 0 22 0 a11 11 0 1 0 -22 0Z", "many": true }
+   ],
+   "lines": [
+    "M3 18 L47 18",
+    "M2 92 L98 92",
+    "M75 11 C71 4 81 1 84 7"
+   ]
   }
  ]
 }

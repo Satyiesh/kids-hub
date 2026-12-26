@@ -6,7 +6,7 @@
 var K = (function () {
   'use strict';
 
-  var VERSION = '2.2.0';
+  var VERSION = '2.3.0';
 
   // Path from the current page back to the site root ("" on the hub, "../../" in a game).
   var me = document.currentScript;
@@ -272,6 +272,20 @@ var K = (function () {
   function tap(node, fn) {
     node.addEventListener('click', function (e) { audio(); fn(e); });
   }
+  // Swipe left / right: fn(1) = next, fn(-1) = back.
+  function swipe(node, fn) {
+    var x0 = null, y0 = null;
+    node.addEventListener('touchstart', function (e) {
+      x0 = e.touches[0].clientX;
+      y0 = e.touches[0].clientY;
+    });
+    node.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) fn(dx < 0 ? 1 : -1);
+    });
+  }
   // Press and hold (used for the grown-ups lock).
   function hold(node, ms, fn) {
     var timer = null;
@@ -365,7 +379,7 @@ var K = (function () {
     speak: speak, both: both, marathiOn: marathiOn, marathiVoice: marathiVoice, englishVoices: englishVoices, sfx: sfx,
     picture: picture, SHAPE_COLORS: SHAPE_COLORS,
     level: level, setLevel: setLevel, record: record, gameState: gameState, resetProgress: resetProgress,
-    el: el, tap: tap, hold: hold, wobble: wobble, celebrate: celebrate, notice: notice, setBack: setBack,
+    el: el, tap: tap, swipe: swipe, hold: hold, wobble: wobble, celebrate: celebrate, notice: notice, setBack: setBack,
     randInt: randInt, pick: pick, shuffle: shuffle
   };
 })();

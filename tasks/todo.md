@@ -34,3 +34,16 @@ All 10 pictures finish at all 3 levels, portrait 768x1004 and landscape 1024x748
 Tested: wrong-colour hint, glow after 2 misses, Marathi, level up, back button during the celebration, touch input with a second
 finger, gallery limit of 20, storage cap, Grown-ups clear button, opening with the server stopped.
 Neat tracing counts towards moving up; scribbling finishes the picture but does not. Not proven: a real finger on iOS 12.
+
+# Ten more Sketch pictures (branch `sketch-more-pictures`) - decided with the user 2026-12-26
+
+Decisions (user's words): "More pictures", "Build these 10". Two pages of 10, gallery button on both.
+- [x] 10 pictures in data/sketch.json; Marathi names match the quizzes where the same thing appears
+- [x] Two-page picker with arrows, dots and swipe
+- [x] Test 20 pictures x 3 levels, portrait + landscape, offline
+- [ ] User OK, then push
+
+### Review (2026-12-26)
+All 20 finish at all 3 levels at 768x1004 and 1024x748, no errors, nothing off-screen, no scrolling needed. Scribbling at level 2
+finishes but does not count. Swipe (Sketch and home), page memory, hints and glow, opening with the server stopped: passed.
+Not proven: a real finger on iOS 12.

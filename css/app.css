@@ -404,6 +404,12 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: non
   padding: 1vmin 4vmin 4vmin;
 }
 @media (orientation: portrait) { .sk-grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 25vmin; } }
+.sk-pages {
+  position: fixed; top: 1.5vmin; right: 2.5vmin; z-index: 45;
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+}
+.sk-pages .dots { margin: 0 2vmin; }
 .sk-card { padding: 2vmin; border-radius: 4vmin; }
 .sk-card svg { display: block; width: 100%; height: 100%; }
 .sk-open { font-size: 15vmin; line-height: 1; background: var(--yellow); }

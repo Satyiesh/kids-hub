@@ -110,16 +110,5 @@
   K.tap(next, function () { turn(1); });
   K.tap(prev, function () { turn(-1); });
 
-  // Swipe left / right.
-  var x0 = null, y0 = null;
-  pager.addEventListener('touchstart', function (e) {
-    x0 = e.touches[0].clientX;
-    y0 = e.touches[0].clientY;
-  });
-  pager.addEventListener('touchend', function (e) {
-    if (x0 === null) return;
-    var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
-    x0 = null;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) turn(dx < 0 ? 1 : -1);
-  });
+  K.swipe(pager, turn);
 })();
