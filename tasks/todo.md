@@ -47,3 +47,16 @@ Decisions (user's words): "More pictures", "Build these 10". Two pages of 10, ga
 All 20 finish at all 3 levels at 768x1004 and 1024x748, no errors, nothing off-screen, no scrolling needed. Scribbling at level 2
 finishes but does not count. Swipe (Sketch and home), page memory, hints and glow, opening with the server stopped: passed.
 Not proven: a real finger on iOS 12.
+
+# Learn to draw, inside Sketch (branch `sketch-learn`) - designed with the user 2026-12-26, NOT built yet
+
+Decisions (user's words): "i also want her to train on sketching", "Both, in order", "Inside Sketch",
+"Watch, trace, then draw", "All 10, any order", "These 8, just like that".
+- A pencil button next to the gallery button on both picture pages. Page 1 = lines and shapes, page 2 = step-by-step pictures.
+- Lines and shapes: line down, line across, circle, cross, wave, square, slanting line, zigzag, triangle, spiral.
+  Any order, star when finished. Watch it drawn, trace it, then draw it alone with a small example.
+  Far off = cheer, show it once more, move on. She cannot fail.
+- Step by step: balloon, sun, ice cream, house, fish, boat, cat, snail. The iPad draws and says one piece, she draws it
+  on her own page (no guide line), taps the tick, next piece. Never marked. Then she can colour it; it goes in the gallery.
+- Claude's defaults, told to the user: shape practice is not saved in the gallery (only 20 places); Sketch's three levels do not change.
+- [ ] User go-ahead, then build

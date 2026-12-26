@@ -50,4 +50,4 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 - Picker shows 10 per page (`PER_PAGE` in game.js) with the home screen's arrows, dots and swipe in the top bar. It remembers the page. More pictures in `data/sketch.json` add pages by themselves.
 - Swipe moved from hub.js to `K.swipe` in core.js, used by both. Version 2.3.0, cache kids-hub-v2.3.
 - User approved going live on 2026-12-26 ("Yes, push it live").
-- OPEN, not designed yet: user wrote "i also want her to train on sketching". Claude suggested "Learn to draw": (1) trace then draw lines and shapes, (2) draw a picture step by step, one piece at a time. Not agreed yet; settle it with the user, one question at a time, before building.
+- User also wrote "i also want her to train on sketching": designed 2026-12-26, see `tasks/todo.md`, section "Learn to draw". Not built; waiting for the user's go-ahead on the whole plan.
