@@ -49,6 +49,9 @@
   jobs.push(K.getJSON('data/sketch.json').then(function (d) {
     return ['🖌️ Sketch', (d.pictures || []).map(function (p) { return { item: { emoji: p.emoji }, en: p.name, mr: p.mr }; })];
   }));
+  jobs.push(K.getJSON('data/learn.json').then(function (d) {
+    return ['✏️ Learn to draw', d.shapes.concat(d.pictures).map(function (p) { return { item: { emoji: p.emoji }, en: p.name, mr: p.mr }; })];
+  }));
   Promise.all(jobs).then(function (sections) {
     sections.forEach(function (s) { section(s[0], s[1]); });
   }).catch(function () {

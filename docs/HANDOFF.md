@@ -50,4 +50,11 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 - Picker shows 10 per page (`PER_PAGE` in game.js) with the home screen's arrows, dots and swipe in the top bar. It remembers the page. More pictures in `data/sketch.json` add pages by themselves.
 - Swipe moved from hub.js to `K.swipe` in core.js, used by both. Version 2.3.0, cache kids-hub-v2.3.
 - User approved going live on 2026-12-26 ("Yes, push it live").
-- User also wrote "i also want her to train on sketching": designed 2026-12-26, see `tasks/todo.md`, section "Learn to draw". Not built; waiting for the user's go-ahead on the whole plan.
+
+
+## 2026-12-26 Learn to draw, inside Sketch (branch `sketch-learn`, NOT pushed or live yet)
+- User: "i also want her to train on sketching", design round, then "Yes, build it". Decisions and test results: `tasks/todo.md`, section "Learn to draw".
+- Code `games/sketch/learn.js`, content `data/learn.json` (one stroke per line, in drawing order; checked by `tools/check.py`). game.js shares its helpers as `window.Sketch`.
+- Stars in `kidshub.sketchStars` (on the device only); Grown-ups "Reset all progress" clears them. Version 2.4.0, cache kids-hub-v2.4.
+- `FAR_OFF` in learn.js = how different her shape may be before she is shown it again (0.13; higher = more forgiving).
+- Next: user OK, then merge to `main` and push (ask first, the repo is public). Then try it on the iPad with a real finger. Family to check the Marathi words (Check words page, Learn to draw).

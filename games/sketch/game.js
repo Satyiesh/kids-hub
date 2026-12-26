@@ -2,6 +2,7 @@
      Level 1 - colour to match: pick a colour, tap a part. Any colour goes on; a wrong one gets a hint.
      Level 2 - trace: follow the thick faint lines, then the picture fills with colour.
      Level 3 - copy it freehand. She taps the tick when done; never marked.
+   Learn to draw (the pencil button) is in learn.js and uses the helpers this file shares as window.Sketch.
    Finished paintings go to a gallery on this iPad (latest 20; cleared from the grown-ups page).
    All shapes and finger strokes use a 100 x 100 square, so they fit any screen size. */
 (function () {
@@ -16,12 +17,25 @@
   var pictures = [], palette = [], colours = {};
   var round = 0; // goes up on every new screen, so late timers from an old one are ignored
   var relayout = null;
+  var backTo = null; // where this screen's back button goes, if it has one
   var page = 0; // page of pictures; kept, so she comes back to where she was
 
-  Promise.all([K.getJSON('data/sketch.json'), K.getJSON('data/quiz/colours.json')]).then(function (r) {
+  // Shared with learn.js, which adds Sketch.learn (the screen) and uses Sketch.pictures.
+  var Sketch = window.Sketch = {
+    INK: INK, app: app, pictures: [], shapes: [],
+    screen: screen, picker: picker, pager: pager, easel: easel, svg: svg,
+    follow: follow, dotsAlong: dotsAlong, toolbar: toolbar, paintbox: paintbox,
+    canvasOn: canvasOn, fingers: fingers, pack: pack, keep: keep,
+    fit: function () { if (relayout) relayout(); },
+    round: function () { return round; }
+  };
+
+  Promise.all([K.getJSON('data/sketch.json'), K.getJSON('data/quiz/colours.json'), K.getJSON('data/learn.json')]).then(function (r) {
     r[1].items.forEach(function (c) { colours[c.id] = c; });
     palette = r[0].palette;
     pictures = r[0].pictures;
+    Sketch.shapes = r[2].shapes;
+    Sketch.pictures = r[2].pictures;
     picker();
   }).catch(function () {
     K.notice(app, '📶', 'Please connect to Wi-Fi once to load this game.');
@@ -32,6 +46,7 @@
   function screen(back) {
     round++;
     relayout = null;
+    backTo = back;
     app.innerHTML = '';
     K.setBack(back);
   }
@@ -49,33 +64,37 @@
     g.setAttribute('aria-label', 'My paintings');
     K.tap(g, function () { K.sfx.pop(); K.speak('Your paintings!'); gallery(); });
     grid.appendChild(g);
+    var l = K.el('button', 'btn sk-card sk-open sk-pencil', '✏️');
+    l.setAttribute('aria-label', 'Learn to draw');
+    K.tap(l, function () { K.sfx.pop(); K.speak('Learn to draw!'); Sketch.learn(); });
+    grid.appendChild(l);
     app.appendChild(grid);
-    var pages = Math.ceil(pictures.length / PER_PAGE);
-    if (pages > 1) pager(grid, pages);
+    pager(grid, page, Math.ceil(pictures.length / PER_PAGE), 'More pictures!', function (n) { page = n; picker(); });
   }
 
   // Same arrows, dots and swipe as the home screen, in the top bar.
-  function pager(grid, pages) {
+  function pager(grid, now, pages, more, go) {
+    if (pages < 2) return;
     var bar = K.el('div', 'sk-pages');
     function turn(dir) {
-      if (page + dir < 0 || page + dir >= pages) return;
-      page += dir;
+      if (now + dir < 0 || now + dir >= pages) return;
       if (dir > 0) K.save('sketchPagerUses', K.load('sketchPagerUses', 0) + 1);
       K.sfx.pop();
-      K.speak(dir > 0 ? 'More pictures!' : 'Back!');
-      picker();
+      K.speak(dir > 0 ? more : 'Back!');
+      go(now + dir);
     }
     function arrow(dir, icon, name) {
       var b = K.el('button', 'nav-arrow', icon);
       b.setAttribute('aria-label', name);
-      b.classList.toggle('off', page + dir < 0 || page + dir >= pages);
+      // Never two back arrows: a screen with its own back button uses that one.
+      b.classList.toggle('off', now + dir < 0 || now + dir >= pages || (dir < 0 && !!backTo));
       // The arrow wiggles until she has found the second page a few times.
       b.classList.toggle('hint', dir > 0 && K.load('sketchPagerUses', 0) < 5);
       K.tap(b, function () { turn(dir); });
       return b;
     }
     var dots = K.el('div', 'dots');
-    for (var i = 0; i < pages; i++) dots.appendChild(K.el('span', i === page ? 'on' : ''));
+    for (var i = 0; i < pages; i++) dots.appendChild(K.el('span', i === now ? 'on' : ''));
     bar.appendChild(arrow(-1, '⬅️', 'Back'));
     bar.appendChild(dots);
     bar.appendChild(arrow(1, '➡️', 'More pictures'));
@@ -92,18 +111,18 @@
   }
 
   // The painting to copy, plus a big square to work on (side by side in landscape).
-  function easel(p, prompt) {
+  function easel(art, prompt, again, size) {
     var box = K.el('div', 'sk-easel');
-    var model = K.el('button', 'btn sk-model', painting(p));
+    var model = K.el('button', 'btn sk-model', art);
     model.setAttribute('aria-label', 'Hear it again');
-    K.tap(model, function () { K.speak(prompt); });
+    K.tap(model, again || function () { K.speak(prompt); });
     var stage = K.el('div', 'sk-stage');
     box.appendChild(model);
     box.appendChild(stage);
     app.appendChild(box);
     var view = { box: box, model: model, stage: stage, fitted: null };
     relayout = function () {
-      var w = box.clientWidth, h = box.clientHeight, small = Math.min(window.innerWidth, window.innerHeight) * 0.22;
+      var w = box.clientWidth, h = box.clientHeight, small = Math.min(window.innerWidth, window.innerHeight) * (size || 0.22);
       var wide = w > h;
       var side = Math.floor(wide ? Math.min(h, w - small * 1.2) : Math.min(w, h - small * 1.12));
       box.classList.toggle('wide', wide);
@@ -117,14 +136,18 @@
 
   function finish(p, saved, ok, line) {
     var mine = round, change = K.record(ID, ok, MAX);
+    keep(p, saved);
+    K.celebrate(change > 0 ? 'Level up! You are a superstar!' : K.both(line, p.mr), function () {
+      if (mine === round) picker(); // she may already have gone back herself
+    });
+  }
+
+  function keep(p, saved) {
     var list = K.load('sketchGallery', []);
     saved.p = p.id;
     saved.t = K.today();
     list.push(saved);
     K.save('sketchGallery', list.slice(-KEEP));
-    K.celebrate(change > 0 ? 'Level up! You are a superstar!' : K.both(line, p.mr), function () {
-      if (mine === round) picker(); // she may already have gone back herself
-    });
   }
 
   /* ----- drawing a picture as SVG ----- */
@@ -160,7 +183,7 @@
 
   /* ----- level 1: colour to match ----- */
   function colourIn(p) {
-    var view = easel(p, "Let's paint " + p.say + '! Pick a colour, then tap the picture.');
+    var view = easel(painting(p), "Let's paint " + p.say + '! Pick a colour, then tap the picture.');
     view.stage.innerHTML = svg(shapes(p, function () { return '#fff'; }), 'sk-colour');
     var parts = view.stage.querySelectorAll('[data-i]');
     var chosen = null, on = [], misses = [], wrong = 0, done = false;
@@ -227,26 +250,28 @@
 
   /* ----- level 2: trace ----- */
   function trace(p) {
-    var view = easel(p, 'Trace ' + p.say + '! Follow the lines with your finger.');
+    var view = easel(painting(p), 'Trace ' + p.say + '! Follow the lines with your finger.');
     view.box.classList.add('tall');
-    var lines = p.parts.filter(function (q) { return q.trace !== false; });
     view.stage.innerHTML =
-      svg(p.parts.map(function (q) { return '<path d="' + q.d + '" fill="' + painted(q) + '" stroke="none"/>'; }).join(''), 'sk-reveal') +
-      svg(lines.map(function (q) { return '<path class="guide" d="' + q.d + '"/>'; }).join('') +
-        '<circle class="sk-here" r="3.5"/>');
-    var pen = canvasOn(view);
-    var strokes = [], current = null, done = false, drawn = 0, neat = 0;
-
-    // Dots every 2 units along each line; tracing means passing close to them.
-    var tracks = [].map.call(view.stage.querySelectorAll('.guide'), function (path) {
-      var len = path.getTotalLength(), dots = [];
-      for (var at = 0; at < len; at += 2) {
-        var pt = path.getPointAtLength(at);
-        dots.push({ x: pt.x, y: pt.y, hit: false });
-      }
-      return dots;
+      svg(p.parts.map(function (q) { return '<path d="' + q.d + '" fill="' + painted(q) + '" stroke="none"/>'; }).join(''), 'sk-reveal');
+    var lines = p.parts.filter(function (q) { return q.trace !== false; }).map(function (q) { return q.d; });
+    follow(view, lines, function (strokes, good) {
+      view.stage.classList.add('done');
+      finish(p, { s: pack(strokes), f: 1 }, good, 'You traced ' + p.say + '!');
     });
+  }
+
+  // Thick faint lines to trace. done(strokes, good) runs once most of every line is covered;
+  // good = mostly on the lines. Wild scribbling still finishes, but is not good.
+  function follow(view, lines, done) {
+    view.stage.insertAdjacentHTML('beforeend',
+      svg(lines.map(function (d) { return '<path class="guide" d="' + d + '"/>'; }).join('') + '<circle class="sk-here" r="3.5"/>'));
+    var pen = canvasOn(view);
+    var strokes = [], current = null, over = false, drawn = 0, neat = 0;
+    // Tracing means passing close to the dots along each line.
+    var tracks = [].map.call(view.stage.querySelectorAll('.guide'), dotsAlong);
     var here = view.stage.querySelector('.sk-here');
+    pen.source(function () { return strokes; });
     showNext();
     relayout();
 
@@ -280,7 +305,7 @@
 
     fingers(pen.canvas, {
       begin: function (x, y) {
-        if (done) return;
+        if (over) return;
         var at = pen.point(x, y);
         current = { c: INK, w: 3, pts: [at] };
         strokes.push(current);
@@ -298,14 +323,21 @@
         if (!current) return;
         current = null;
         if (showNext()) { K.sfx.tap(); return; }
-        done = true;
+        over = true;
         here.style.display = 'none';
-        view.stage.classList.add('done');
-        // Mostly on the lines = good; wild scribbling still finishes but does not move her up.
-        finish(p, { s: pack(strokes) , f: 1 }, neat >= drawn * 0.75, 'You traced ' + p.say + '!');
+        done(strokes, neat >= drawn * 0.75);
       }
     });
-    pen.source(function () { return strokes; });
+  }
+
+  // A dot every 2 units along a drawn SVG path.
+  function dotsAlong(path) {
+    var len = path.getTotalLength(), dots = [];
+    for (var at = 0; at < len; at += 2) {
+      var pt = path.getPointAtLength(at);
+      dots.push({ x: pt.x, y: pt.y, hit: false });
+    }
+    return dots;
   }
 
   // Shortest distance from dot d to the finger's path a -> b.
@@ -318,51 +350,61 @@
 
   /* ----- level 3: copy freehand ----- */
   function copy(p) {
-    var view = easel(p, 'Can you draw ' + p.say + '? Tap the green tick when you are done.');
-    var pen = canvasOn(view);
-    var strokes = [], current = null, done = false, size = 1, colour = 'black', rubber = false;
-
-    var bar = K.el('div', 'sk-tools');
-    var sizeBtn = K.el('button', 'pill'), rubBtn = K.el('button', 'pill', '🧽');
-    var undoBtn = K.el('button', 'pill', '↩️'), okBtn = K.el('button', 'pill sk-ok', '✅');
-    sizeBtn.setAttribute('aria-label', 'Brush size');
-    rubBtn.setAttribute('aria-label', 'Rub out');
-    undoBtn.setAttribute('aria-label', 'Undo');
-    okBtn.setAttribute('aria-label', 'Done');
-    [sizeBtn, rubBtn, undoBtn, okBtn].forEach(function (b) { bar.appendChild(b); });
-    app.appendChild(bar);
-    var pal = makePalette(function (id) { colour = id; rubber = false; show(); K.sfx.tap(); });
-
-    function show() {
-      sizeBtn.innerHTML = '<span class="dot" style="width:' + DOTS[size] + 'vmin;height:' + DOTS[size] + 'vmin"></span>';
-      rubBtn.classList.toggle('on', rubber);
-      pal.select(rubber ? null : colour);
-    }
-    show();
-    relayout();
-    pen.source(function () { return strokes; });
-
-    K.tap(sizeBtn, function () {
-      size = (size + 1) % SIZES.length;
-      show();
-      K.speak(['Thin', 'Medium', 'Big'][size]);
-    });
-    K.tap(rubBtn, function () { rubber = !rubber; show(); K.sfx.tap(); });
-    K.tap(undoBtn, function () { if (!done && strokes.pop()) { pen.redraw(); K.sfx.tap(); } });
-    K.tap(okBtn, function () {
-      if (done) return;
+    var view = easel(painting(p), 'Can you draw ' + p.say + '? Tap the green tick when you are done.');
+    paintbox(view, { colour: 'black', size: 1 }, function (strokes) {
       if (!strokes.some(function (s) { return s.c !== '#ffffff'; })) {
         K.wobble(view.stage);
         K.speak('Draw ' + p.say + ' first!');
-        return;
+        return false;
       }
-      done = true;
       finish(p, { s: pack(strokes) }, true, 'What a beautiful ' + p.name.toLowerCase() + '!');
+      return true;
     });
+  }
 
-    fingers(pen.canvas, {
+  // Row of buttons at the top: [[icon, label, what it does], ...]
+  function toolbar(list) {
+    var bar = K.el('div', 'sk-tools');
+    var buttons = list.map(function (t) {
+      var b = K.el('button', 'pill' + (t[0] === '✅' ? ' sk-ok' : ''), t[0]);
+      b.setAttribute('aria-label', t[1]);
+      K.tap(b, t[2]);
+      bar.appendChild(b);
+      return b;
+    });
+    app.appendChild(bar);
+    return { bar: bar, buttons: buttons };
+  }
+
+  // Colours, brush size, rubber, undo and a tick. done(strokes) returns true when the painting is finished.
+  // first = { colour, size, touch: what she paints on, if something lies on top of the canvas }
+  function paintbox(view, first, done) {
+    var pen = canvasOn(view);
+    var strokes = [], current = null, over = false, size = first.size, colour = first.colour, rubber = false;
+    var tools = toolbar([
+      ['', 'Brush size', function () {
+        size = (size + 1) % SIZES.length;
+        show();
+        K.speak(['Thin', 'Medium', 'Big'][size]);
+      }],
+      ['🧽', 'Rub out', function () { rubber = !rubber; show(); K.sfx.tap(); }],
+      ['↩️', 'Undo', function () { if (!over && strokes.pop()) { pen.redraw(); K.sfx.tap(); } }],
+      ['✅', 'Done', function () { if (!over) over = done(strokes); }]
+    ]).buttons;
+    var pal = makePalette(function (id) { colour = id; rubber = false; show(); K.sfx.tap(); });
+
+    function show() {
+      tools[0].innerHTML = '<span class="dot" style="width:' + DOTS[size] + 'vmin;height:' + DOTS[size] + 'vmin"></span>';
+      tools[1].classList.toggle('on', rubber);
+      pal.select(rubber ? null : colour);
+    }
+    show();
+    pen.source(function () { return strokes; });
+    relayout();
+
+    fingers(first.touch || pen.canvas, {
       begin: function (x, y) {
-        if (done) return;
+        if (over) return;
         current = { c: rubber ? '#ffffff' : colours[colour].color, w: rubber ? 9 : SIZES[size], pts: [pen.point(x, y)] };
         strokes.push(current);
         pen.paint(current);
@@ -381,8 +423,10 @@
   function canvasOn(view) {
     var canvas = document.createElement('canvas'), g = canvas.getContext('2d');
     var scale = 1, strokes = function () { return []; };
+    var before = view.fitted; // there can be more than one canvas on the easel
     view.stage.appendChild(canvas);
     view.fitted = function (side) {
+      if (before) before(side);
       canvas.width = canvas.height = Math.round(side * (window.devicePixelRatio || 1));
       scale = canvas.width / 100;
       redraw();
@@ -492,7 +536,7 @@
     var list = K.load('sketchGallery', []).slice().reverse(); // newest first
     var grid = K.el('div', 'sk-grid sk-gallery');
     list.forEach(function (item) {
-      var p = pictures.filter(function (q) { return q.id === item.p; })[0];
+      var p = pictures.concat(Sketch.pictures).filter(function (q) { return q.id === item.p; })[0];
       if (!p) return; // picture no longer in the game
       var art = !item.s ? painting(p) : svg((item.f ? p.parts.map(function (q) {
         return '<path d="' + q.d + '" fill="' + painted(q) + '" stroke="none"/>';

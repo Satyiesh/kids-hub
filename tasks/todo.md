@@ -48,10 +48,10 @@ All 20 finish at all 3 levels at 768x1004 and 1024x748, no errors, nothing off-s
 finishes but does not count. Swipe (Sketch and home), page memory, hints and glow, opening with the server stopped: passed.
 Not proven: a real finger on iOS 12.
 
-# Learn to draw, inside Sketch (branch `sketch-learn`) - designed with the user 2026-12-26, NOT built yet
+# Learn to draw, inside Sketch (branch `sketch-learn`) - decided with the user 2026-12-26
 
 Decisions (user's words): "i also want her to train on sketching", "Both, in order", "Inside Sketch",
-"Watch, trace, then draw", "All 10, any order", "These 8, just like that".
+"Watch, trace, then draw", "All 10, any order", "These 8, just like that", "Yes, build it".
 - A pencil button next to the gallery button on both picture pages. Page 1 = lines and shapes, page 2 = step-by-step pictures.
 - Lines and shapes: line down, line across, circle, cross, wave, square, slanting line, zigzag, triangle, spiral.
   Any order, star when finished. Watch it drawn, trace it, then draw it alone with a small example.
@@ -59,4 +59,13 @@ Decisions (user's words): "i also want her to train on sketching", "Both, in ord
 - Step by step: balloon, sun, ice cream, house, fish, boat, cat, snail. The iPad draws and says one piece, she draws it
   on her own page (no guide line), taps the tick, next piece. Never marked. Then she can colour it; it goes in the gallery.
 - Claude's defaults, told to the user: shape practice is not saved in the gallery (only 20 places); Sketch's three levels do not change.
-- [ ] User go-ahead, then build
+- [x] data/learn.json, games/sketch/learn.js, pencil button, stars, Marathi word list, checks
+- [x] Test 10 shapes and 8 pictures, portrait + landscape, offline; the 20 Sketch pictures again at 3 levels
+- [ ] User OK, then push
+
+### Review (2026-12-26)
+Every shape (drawn well and drawn badly) and every picture finishes at 768x1004 and 1024x748, no errors, nothing overlapping.
+Shape check against 200 made-up wobbly drawings per shape: 93-100% accepted; scribbles, dots and missing pieces are shown again.
+Lookalikes pass (a squarish circle, a wavy zigzag), on purpose. Also passed: touch with a second finger, turning the iPad while
+drawing, leaving in the middle, undo only within the current piece, Marathi, reset, opening with the server stopped.
+Not proven: a real child's finger on iOS 12, and the sound there.

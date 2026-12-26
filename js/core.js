@@ -6,7 +6,7 @@
 var K = (function () {
   'use strict';
 
-  var VERSION = '2.3.0';
+  var VERSION = '2.4.0';
 
   // Path from the current page back to the site root ("" on the hub, "../../" in a game).
   var me = document.currentScript;
@@ -260,7 +260,7 @@ var K = (function () {
     putState(id, st);
     return change;
   }
-  function resetProgress() { save('progress', {}); }
+  function resetProgress() { save('progress', {}); save('sketchStars', {}); }
 
   /* ---------- small UI helpers ---------- */
   function el(tag, cls, html) {

@@ -413,6 +413,14 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: non
 .sk-card { padding: 2vmin; border-radius: 4vmin; }
 .sk-card svg { display: block; width: 100%; height: 100%; }
 .sk-open { font-size: 15vmin; line-height: 1; background: var(--yellow); }
+.sk-pencil { background: #d0bfff; }
+.sk-learn { position: relative; }
+.sk-learn svg { width: 80%; margin-left: 20%; }
+.sk-like, .sk-star { position: absolute; font-size: 6vmin; line-height: 1; }
+.sk-like { left: 1.5vmin; bottom: 1.5vmin; }
+.sk-star { right: 1.5vmin; top: 1.5vmin; }
+.sk-new { stroke: #f76707; }
+.sk-tip { fill: #f76707; stroke: #fff; stroke-width: 1; }
 .sk-gallery .sk-card { border: 1.4vmin solid #ffc078; border-radius: 2.5vmin; padding: 1vmin; }
 .sk-easel {
   position: absolute; top: var(--top); left: 2.5vmin; right: 2.5vmin; bottom: 16vmin;

@@ -95,7 +95,7 @@
   });
 
   K.tap($('reset'), function () {
-    if (window.confirm('Reset all progress? Every game goes back to level 1.')) {
+    if (window.confirm('Reset all progress? Every game goes back to level 1, and her Learn to draw stars are cleared.')) {
       K.resetProgress();
       location.reload();
     }

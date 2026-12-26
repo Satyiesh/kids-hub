@@ -1,0 +1,86 @@
+{
+ "_help": "Learn to draw (inside Sketch), drawn on a 100 x 100 square. Each line in 'lines' is one stroke, in the order and direction it is drawn. shapes: say = 'You drew ...', like = 'Watch! <say>, <like>.' pictures: one step = one piece; say = 'Now draw ...'. Ids and names must match data/sketch.json when the same picture is in both.",
+ "shapes": [
+  { "id": "down", "name": "Line down", "say": "a line down", "like": "like falling rain", "mr": "उभी रेघ", "emoji": "🌧️", "lines": ["M50 14 L50 86"] },
+  { "id": "across", "name": "Line across", "say": "a line across", "like": "like a road", "mr": "आडवी रेघ", "emoji": "🛣️", "lines": ["M14 50 L86 50"] },
+  { "id": "circle", "name": "Circle", "say": "a circle", "like": "like a ball", "mr": "वर्तुळ", "emoji": "⚽️", "lines": ["M50 16 A34 34 0 1 0 50 84 A34 34 0 1 0 50 16"] },
+  { "id": "cross", "name": "Cross", "say": "a cross", "like": "like the ribbon on a present", "mr": "अधिक चिन्ह", "emoji": "🎁", "lines": ["M50 15 L50 85", "M15 50 L85 50"] },
+  { "id": "wave", "name": "Wave", "say": "a wave", "like": "like the sea", "mr": "लाट", "emoji": "🌊", "lines": ["M8 50 C18 26 28 26 36 50 C44 74 54 74 62 50 C70 26 82 26 92 50"] },
+  { "id": "square", "name": "Square", "say": "a square", "like": "like a picture frame", "mr": "चौरस", "emoji": "🖼️", "lines": ["M20 20 L20 80 L80 80 L80 20 L20 20"] },
+  { "id": "slant", "name": "Slanting line", "say": "a slanting line", "like": "like going up a hill", "mr": "तिरपी रेघ", "emoji": "⛰️", "lines": ["M18 82 L82 18"] },
+  { "id": "zigzag", "name": "Zigzag", "say": "a zigzag", "like": "like lightning", "mr": "वाकडीतिकडी रेघ", "emoji": "⚡️", "lines": ["M10 70 L30 30 L50 70 L70 30 L90 70"] },
+  { "id": "triangle", "name": "Triangle", "say": "a triangle", "like": "like a slice of pizza", "mr": "त्रिकोण", "emoji": "🍕", "lines": ["M50 16 L14 82 L86 82 L50 16"] },
+  { "id": "spiral", "name": "Spiral", "say": "a spiral", "like": "like a snail's shell", "mr": "चक्री", "emoji": "🐌", "lines": ["M50 46 A8.5 8.5 0 0 1 67 46 A17 17 0 0 1 33 46 A25.5 25.5 0 0 1 84 46 A34 34 0 0 1 16 46"] }
+ ],
+ "pictures": [
+  {
+   "id": "balloon", "name": "Balloon", "say": "a balloon", "mr": "फुगा", "emoji": "🎈",
+   "steps": [
+    { "say": "a big circle", "lines": ["M50 8 A29 29 0 1 0 50 66 A29 29 0 1 0 50 8"] },
+    { "say": "a small triangle", "lines": ["M50 66 L41 78 L59 78 L50 66"] },
+    { "say": "a wavy string", "lines": ["M50 78 C41 84 59 90 50 97"] }
+   ]
+  },
+  {
+   "id": "sun", "name": "Sun", "say": "a sun", "mr": "सूर्य", "emoji": "☀️",
+   "steps": [
+    { "say": "a circle in the middle", "lines": ["M50 27 A23 23 0 1 0 50 73 A23 23 0 1 0 50 27"] },
+    { "say": "lines all round", "lines": ["M50 19 L50 5", "M72 28 L82 18", "M81 50 L95 50", "M72 72 L82 82", "M50 81 L50 95", "M28 72 L18 82", "M19 50 L5 50", "M28 28 L18 18"] },
+    { "say": "a smiley face", "lines": ["M42 42 L42 47", "M58 42 L58 47", "M39 56 C44 64 56 64 61 56"] }
+   ]
+  },
+  {
+   "id": "icecream", "name": "Ice cream", "say": "an ice cream", "mr": "आईस्क्रीम", "emoji": "🍦",
+   "steps": [
+    { "say": "a triangle", "lines": ["M26 47 L50 96 L74 47 L26 47"] },
+    { "say": "a round scoop on top", "lines": ["M26 47 A24 25 0 0 1 74 47"] },
+    { "say": "a cherry", "lines": ["M50 6 A8 8 0 1 0 50 22 A8 8 0 1 0 50 6"] }
+   ]
+  },
+  {
+   "id": "house", "name": "House", "say": "a house", "mr": "घर", "emoji": "🏠",
+   "steps": [
+    { "say": "a square", "lines": ["M22 44 L22 94 L78 94 L78 44 L22 44"] },
+    { "say": "a triangle for the roof", "lines": ["M12 44 L50 8 L88 44 L12 44"] },
+    { "say": "a door", "lines": ["M50 94 L50 64 L66 64 L66 94"] },
+    { "say": "a window", "lines": ["M29 56 L29 70 L42 70 L42 56 L29 56"] }
+   ]
+  },
+  {
+   "id": "fish", "name": "Fish", "say": "a fish", "mr": "मासा", "emoji": "🐟",
+   "steps": [
+    { "say": "a big oval", "lines": ["M41 27 A35 24 0 1 0 41 75 A35 24 0 1 0 41 27"] },
+    { "say": "a triangle for the tail", "lines": ["M76 51 L95 32 L95 70 L76 51"] },
+    { "say": "an eye", "lines": ["M24 41 A3.5 3.5 0 1 0 24 48 A3.5 3.5 0 1 0 24 41"] },
+    { "say": "a smile", "lines": ["M10 57 C16 64 24 64 29 58"] }
+   ]
+  },
+  {
+   "id": "boat", "name": "Boat", "say": "a boat", "mr": "होडी", "emoji": "⛵️",
+   "steps": [
+    { "say": "the bottom of the boat", "lines": ["M12 64 L28 84 L72 84 L88 64 L12 64"] },
+    { "say": "a tall line", "lines": ["M46 64 L46 8"] },
+    { "say": "a triangle for the sail", "lines": ["M46 10 L80 54 L46 54"] },
+    { "say": "some waves", "lines": ["M5 93 C12 87 20 87 27 93 C34 99 42 99 50 93 C57 87 65 87 72 93 C79 99 88 99 95 93"] }
+   ]
+  },
+  {
+   "id": "cat", "name": "Cat", "say": "a cat", "mr": "मांजर", "emoji": "🐱",
+   "steps": [
+    { "say": "a big circle", "lines": ["M50 26 A33 33 0 1 0 50 92 A33 33 0 1 0 50 26"] },
+    { "say": "two ears", "lines": ["M23 40 L21 10 L43 27", "M57 27 L79 10 L77 40"] },
+    { "say": "two eyes and a nose", "lines": ["M38 48 A3.5 3.5 0 1 0 38 55 A3.5 3.5 0 1 0 38 48", "M62 48 A3.5 3.5 0 1 0 62 55 A3.5 3.5 0 1 0 62 48", "M45 63 L55 63 L50 69 L45 63"] },
+    { "say": "some whiskers", "lines": ["M34 65 L8 60", "M34 71 L8 75", "M66 65 L92 60", "M66 71 L92 75"] }
+   ]
+  },
+  {
+   "id": "snail", "name": "Snail", "say": "a snail", "mr": "गोगलगाय", "emoji": "🐌",
+   "steps": [
+    { "say": "a curly shell", "lines": ["M60 46 A5 5 0 0 1 70 46 A10 10 0 0 1 50 46 A15 15 0 0 1 80 46 A20 20 0 0 1 40 46 A25 25 0 0 1 90 46 C90 56 87 62 82 66"] },
+    { "say": "a long body", "lines": ["M82 66 C88 67 93 72 96 79 L20 79 C5 79 5 50 16 50 C26 50 25 66 38 66 L82 66"] },
+    { "say": "two feelers", "lines": ["M13 50 L8 34", "M20 51 L24 35"] },
+    { "say": "a smile", "lines": ["M10 66 C13 72 18 72 21 67"] }
+   ]
+  }
+ ]
+}

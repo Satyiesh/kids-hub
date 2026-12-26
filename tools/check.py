@@ -100,6 +100,34 @@ def check_sketch():
     return out
 
 
+def check_learn():
+    out = []
+    name = "data/learn.json"
+    d = json.loads((ROOT / name).read_text(encoding="utf-8"))
+    sketch = {p["id"]: p for p in json.loads((ROOT / "data/sketch.json").read_text(encoding="utf-8"))["pictures"]}
+    items = d.get("shapes", []) + d.get("pictures", [])
+    ids = [i.get("id") for i in items]
+    if len(set(ids)) != len(ids):
+        out.append(f"{name}: duplicate ids (stars are kept by id)")
+    for i in items:
+        tag = f"{name} {i.get('id')}"
+        shape = i in d["shapes"]
+        need = ("id", "name", "say", "mr", "emoji") + (("like", "lines") if shape else ("steps",))
+        out += [f"{tag}: missing {k}" for k in need if not i.get(k)]
+        if any(ch in TOO_NEW_EMOJI for ch in i.get("emoji", "")):
+            out.append(f"{tag}: emoji is too new for iOS 12")
+        for s in [i] if shape else i.get("steps", []):
+            if not s.get("say") or not s.get("lines"):
+                out.append(f"{tag}: every step needs say and lines")
+            for line in s.get("lines", []):
+                if not line.startswith("M") or line.count("M") != 1:
+                    out.append(f"{tag}: each line must be one stroke (one M): {line}")
+        twin = sketch.get(i.get("id"))
+        if twin and any(twin[k] != i.get(k) for k in ("name", "mr")):
+            out.append(f"{tag}: name or mr differs from data/sketch.json")
+    return out
+
+
 def main():
     problems = []
 
@@ -142,6 +170,7 @@ def main():
 
     problems += check_quiz()
     problems += check_sketch()
+    problems += check_learn()
 
     if problems:
         print("\n".join(problems))
