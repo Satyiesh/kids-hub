@@ -61,7 +61,7 @@ Decisions (user's words): "i also want her to train on sketching", "Both, in ord
 - Claude's defaults, told to the user: shape practice is not saved in the gallery (only 20 places); Sketch's three levels do not change.
 - [x] data/learn.json, games/sketch/learn.js, pencil button, stars, Marathi word list, checks
 - [x] Test 10 shapes and 8 pictures, portrait + landscape, offline; the 20 Sketch pictures again at 3 levels
-- [ ] User OK, then push
+- [x] User OK 2026-12-26 ("Yes, push it live"), merged to `main` and pushed
 
 ### Review (2026-12-26)
 Every shape (drawn well and drawn badly) and every picture finishes at 768x1004 and 1024x748, no errors, nothing overlapping.

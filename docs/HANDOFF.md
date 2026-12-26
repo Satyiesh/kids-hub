@@ -52,9 +52,9 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 - User approved going live on 2026-12-26 ("Yes, push it live").
 
 
-## 2026-12-26 Learn to draw, inside Sketch (branch `sketch-learn`, NOT pushed or live yet)
+## 2026-12-26 Learn to draw, inside Sketch (merged to `main` and pushed 2026-12-26, cache kids-hub-v2.4)
 - User: "i also want her to train on sketching", design round, then "Yes, build it". Decisions and test results: `tasks/todo.md`, section "Learn to draw".
 - Code `games/sketch/learn.js`, content `data/learn.json` (one stroke per line, in drawing order; checked by `tools/check.py`). game.js shares its helpers as `window.Sketch`.
 - Stars in `kidshub.sketchStars` (on the device only); Grown-ups "Reset all progress" clears them. Version 2.4.0, cache kids-hub-v2.4.
 - `FAR_OFF` in learn.js = how different her shape may be before she is shown it again (0.13; higher = more forgiving).
-- Next: user OK, then merge to `main` and push (ask first, the repo is public). Then try it on the iPad with a real finger. Family to check the Marathi words (Check words page, Learn to draw).
+- User approved going live on 2026-12-26 ("Yes, push it live"). Next: try it on the iPad with a real finger, and check the sound. Family to check the Marathi words (Check words page, Learn to draw).
