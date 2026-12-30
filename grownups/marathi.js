@@ -3,7 +3,8 @@
   'use strict';
   var CATEGORIES = [
     ['colours', '🌈 Colours'], ['shapes', '🔷 Shapes'], ['animals', '🦁 Animals'],
-    ['foods', '🍎 Fruits & Veggies'], ['vehicles', '🚗 Vehicles']
+    ['foods', '🍎 Fruits & Veggies'], ['vehicles', '🚗 Vehicles'],
+    ['faces', '😄 Faces'], ['body', '👃 My Body']
   ];
   var lists = document.getElementById('lists');
   var all = [];

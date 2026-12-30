@@ -7,6 +7,8 @@
     { "id": "shapes",   "page": 1, "label": "Shapes",            "say": "Shapes!",               "emoji": "🔷", "color": "#a5d8ff", "path": "games/quiz/?c=shapes",   "levels": 3, "added": "2026-12-08" },
     { "id": "animals",  "page": 1, "label": "Animals",           "say": "Animals!",              "emoji": "🦁", "color": "#ffd8a8", "path": "games/quiz/?c=animals",  "levels": 3, "added": "2026-12-08" },
     { "id": "foods",    "page": 1, "label": "Fruits & Veggies",  "say": "Fruits and veggies!",   "emoji": "🍎", "color": "#d3f9d8", "path": "games/quiz/?c=foods",    "levels": 3, "added": "2026-12-08" },
+    { "id": "faces",    "page": 1, "label": "Faces",             "say": "Happy or sad?",         "emoji": "😄", "color": "#fff3bf", "path": "games/quiz/?c=faces",    "levels": 3, "added": "2026-12-30" },
+    { "id": "body",     "page": 1, "label": "My Body",           "say": "My body!",              "emoji": "👃", "color": "#eebefa", "path": "games/quiz/?c=body",     "levels": 3, "added": "2026-12-30" },
     { "id": "vehicles", "page": 2, "label": "Vehicles",          "say": "Vroom vroom!",          "emoji": "🚗", "color": "#c5f6fa", "path": "games/quiz/?c=vehicles", "levels": 3, "added": "2026-12-08" },
     { "id": "memory",   "page": 2, "label": "Memory",            "say": "Find the pairs!",       "emoji": "🧠", "color": "#d0bfff", "path": "games/memory/",          "levels": 3, "added": "2026-12-08" },
     { "id": "draw",     "page": 2, "label": "Draw",              "say": "Let's draw!",           "emoji": "🎨", "color": "#ffd8a8", "path": "games/draw/",            "levels": 0, "added": "2026-12-08" },

@@ -1,0 +1,169 @@
+{
+ "id": "body",
+ "ask": "Find the {name}!",
+ "items": [
+  {
+   "id": "eye",
+   "name": "Eye",
+   "mr": "डोळा",
+   "emoji": "👁️",
+   "level": 1,
+   "kind": "eye",
+   "group": "senses",
+   "say": "I see you!",
+   "clues": [
+    "What do you see with?"
+   ]
+  },
+  {
+   "id": "ear",
+   "name": "Ear",
+   "mr": "कान",
+   "emoji": "👂",
+   "level": 1,
+   "kind": "ear",
+   "group": "senses",
+   "say": "I can hear!",
+   "clues": [
+    {
+     "q": "What do you hear with?",
+     "show": "🎵"
+    }
+   ]
+  },
+  {
+   "id": "nose",
+   "name": "Nose",
+   "mr": "नाक",
+   "emoji": "👃",
+   "level": 1,
+   "kind": "nose",
+   "group": "senses",
+   "say": "Sniff, sniff!",
+   "clues": [
+    {
+     "q": "What do you smell a flower with?",
+     "show": "🌸"
+    }
+   ]
+  },
+  {
+   "id": "mouth",
+   "name": "Mouth",
+   "mr": "तोंड",
+   "emoji": "👄",
+   "level": 1,
+   "kind": "mouth",
+   "group": "mouth",
+   "say": "Yum, yum!",
+   "clues": [
+    "What do you talk with?"
+   ]
+  },
+  {
+   "id": "tongue",
+   "name": "Tongue",
+   "mr": "जीभ",
+   "emoji": "👅",
+   "kind": "mouth",
+   "group": "mouth",
+   "say": "Lick, lick!",
+   "clues": [
+    {
+     "q": "What do you lick an ice cream with?",
+     "show": "🍦"
+    }
+   ]
+  },
+  {
+   "id": "tooth",
+   "name": "Tooth",
+   "mr": "दात",
+   "emoji": "🦷",
+   "kind": "mouth",
+   "group": "mouth",
+   "say": "Brush, brush!",
+   "clues": [
+    "What do you brush every morning?"
+   ]
+  },
+  {
+   "id": "hand",
+   "name": "Hand",
+   "mr": "हात",
+   "emoji": "✋",
+   "level": 1,
+   "kind": "hand",
+   "group": "hand",
+   "say": "Clap, clap!",
+   "never": [
+    "finger",
+    "arm"
+   ],
+   "clues": [
+    "What do you clap with?"
+   ]
+  },
+  {
+   "id": "finger",
+   "name": "Finger",
+   "mr": "बोट",
+   "emoji": "☝️",
+   "kind": "hand",
+   "group": "hand",
+   "say": "One little finger!",
+   "never": [
+    "arm"
+   ],
+   "clues": [
+    {
+     "q": "Where does a ring go?",
+     "show": "💍"
+    }
+   ]
+  },
+  {
+   "id": "arm",
+   "name": "Arm",
+   "mr": "बाहू",
+   "emoji": "💪",
+   "kind": "hand",
+   "group": "hand",
+   "say": "So strong!",
+   "clues": [
+    "Where are your strong muscles?"
+   ]
+  },
+  {
+   "id": "leg",
+   "name": "Leg",
+   "mr": "पाय",
+   "emoji": "🦵",
+   "kind": "leg",
+   "group": "leg",
+   "say": "Hop, hop!",
+   "never": [
+    "foot"
+   ],
+   "clues": [
+    "What do you jump with?"
+   ]
+  },
+  {
+   "id": "foot",
+   "name": "Foot",
+   "mr": "पाऊल",
+   "emoji": "🦶",
+   "level": 1,
+   "kind": "leg",
+   "group": "leg",
+   "say": "Stamp, stamp!",
+   "clues": [
+    {
+     "q": "Where does your shoe go?",
+     "show": "👟"
+    }
+   ]
+  }
+ ]
+}

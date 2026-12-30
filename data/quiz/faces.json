@@ -1,0 +1,168 @@
+{
+ "id": "faces",
+ "ask": "Who is {name}?",
+ "items": [
+  {
+   "id": "happy",
+   "name": "Happy",
+   "mr": "आनंदी",
+   "emoji": "😄",
+   "level": 1,
+   "kind": "good",
+   "group": "smiley",
+   "say": "Yay! I feel happy!",
+   "never": [
+    "smiling",
+    "laughing",
+    "loving",
+    "silly"
+   ],
+   "clues": [
+    {
+     "q": "It is playtime! Yay! How do you feel?",
+     "show": "🎈"
+    }
+   ]
+  },
+  {
+   "id": "smiling",
+   "name": "Smiling",
+   "mr": "हसरा",
+   "emoji": "🙂",
+   "kind": "good",
+   "group": "smiley",
+   "say": "What a nice smile!",
+   "never": [
+    "laughing",
+    "loving",
+    "silly"
+   ]
+  },
+  {
+   "id": "laughing",
+   "name": "Laughing",
+   "mr": "खळखळून हसणारा",
+   "emoji": "😆",
+   "kind": "good",
+   "group": "smiley",
+   "say": "Ha ha ha!",
+   "never": [
+    "loving",
+    "silly"
+   ],
+   "clues": [
+    "Who says ha ha ha?"
+   ]
+  },
+  {
+   "id": "sad",
+   "name": "Sad",
+   "mr": "दुःखी",
+   "emoji": "🙁",
+   "level": 1,
+   "kind": "sad",
+   "group": "sorry",
+   "say": "Oh no. I feel sad.",
+   "never": [
+    "crying"
+   ]
+  },
+  {
+   "id": "crying",
+   "name": "Crying",
+   "mr": "रडणारा",
+   "emoji": "😭",
+   "kind": "sad",
+   "group": "sorry",
+   "say": "Boo hoo! I need a hug.",
+   "clues": [
+    "Who has lots of tears?"
+   ]
+  },
+  {
+   "id": "angry",
+   "name": "Angry",
+   "mr": "रागावलेला",
+   "emoji": "😡",
+   "level": 1,
+   "kind": "angry",
+   "group": "sorry",
+   "say": "Grrr! I feel angry!",
+   "clues": [
+    "Whose face is all red?",
+    "Who says grrr?"
+   ]
+  },
+  {
+   "id": "surprised",
+   "name": "Surprised",
+   "mr": "आश्चर्यचकित",
+   "emoji": "😮",
+   "level": 1,
+   "kind": "shock",
+   "group": "shock",
+   "say": "Oh! Wow!",
+   "never": [
+    "scared"
+   ],
+   "clues": [
+    "Whose mouth is round like an O?"
+   ]
+  },
+  {
+   "id": "scared",
+   "name": "Scared",
+   "mr": "घाबरलेला",
+   "emoji": "😱",
+   "kind": "shock",
+   "group": "shock",
+   "say": "Eek! I am scared!",
+   "clues": [
+    {
+     "q": "Who saw a ghost?",
+     "show": "👻"
+    }
+   ]
+  },
+  {
+   "id": "sleepy",
+   "name": "Sleepy",
+   "mr": "झोपाळू",
+   "emoji": "😴",
+   "kind": "sleepy",
+   "group": "sleepy",
+   "say": "Zzz. Good night!",
+   "clues": [
+    "Who says zzz?",
+    {
+     "q": "Who needs to go to bed?",
+     "show": "🌙"
+    }
+   ]
+  },
+  {
+   "id": "silly",
+   "name": "Silly",
+   "mr": "खट्याळ",
+   "emoji": "😜",
+   "kind": "good",
+   "group": "smiley",
+   "say": "Bleh! So silly!",
+   "clues": [
+    "Who is sticking out a tongue?"
+   ]
+  },
+  {
+   "id": "loving",
+   "name": "Loving",
+   "mr": "प्रेमळ",
+   "emoji": "😍",
+   "kind": "good",
+   "group": "smiley",
+   "say": "I love you!",
+   "clues": [
+    "Who has hearts for eyes?"
+   ]
+  }
+ ]
+}

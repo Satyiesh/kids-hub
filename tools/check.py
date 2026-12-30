@@ -59,6 +59,9 @@ def check_quiz():
                     out.append(f"{tag}: missing {key}")
             if sum(1 for k in ("emoji", "color", "shape") if i.get(k)) != 1:
                 out.append(f"{tag}: needs exactly one of emoji / color / shape")
+            for other in i.get("never", []):
+                if other not in ids:
+                    out.append(f"{tag}: never lists an unknown id {other}")
             for ch in (i.get("emoji", "") + i.get("like", "") + "".join(
                     c.get("show", "") for c in i.get("clues", []) if isinstance(c, dict))):
                 if ch in TOO_NEW_EMOJI:

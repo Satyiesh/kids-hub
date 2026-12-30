@@ -53,7 +53,7 @@
     track.innerHTML = '';
     track.style.width = (pageCount * 100) + '%';
     groups.forEach(function (list, p) {
-      var box = K.el('div', 'tiles');
+      var box = K.el('div', 'tiles' + (list.length > 6 ? ' many' : ''));
       box.style.width = (100 / pageCount) + '%';
       list.forEach(function (t) { box.appendChild(tile(t, p, isNew[t.id])); });
       track.appendChild(box);

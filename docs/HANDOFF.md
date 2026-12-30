@@ -68,3 +68,10 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 - Tested in desktop Chromium at 1024x748 and 768x1004: all 20 pictures, undo, gallery, empty tick, setting on. Not tested: real iPad (iOS 12), Marathi speech, offline.
 - Tested 2026-12-30 (desktop Chromium, both orientations): every picture at all 4 levels, and moving up by itself after 5 good pictures a level.
 - User approved going live on 2026-12-30 ("Yes please"). Next: try touch and sound on the real iPad.
+
+## 2026-12-30 Faces and My Body quizzes (branch `faces-and-body`, NOT pushed yet, cache kids-hub-v2.6)
+- User: "add a Happy Smile Sad Angry Surprise face guess ... guess the body part choose option etc".
+- Two new Picture Quiz categories, data only: `data/quiz/faces.json`, `data/quiz/body.json`. New optional item field `never` = ids not offered together (happy/smiling, hand/finger).
+- Learn page now has 8 tiles (4 across in landscape, 2 across in portrait).
+- Family to check the new Marathi words (Check words page).
+- Tested in desktop Chromium, both orientations, 45 questions per level: right answer always offered, confusing pairs never together. Not tested on the real iPad.

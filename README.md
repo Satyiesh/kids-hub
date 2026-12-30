@@ -9,6 +9,7 @@ Plain HTML/CSS/ES5 JavaScript, no build step. Hosted on GitHub Pages; works offl
 | 🎨 Draw | Finger paint, 3 brush sizes, stamps, eraser, undo | – |
 | 🔤 ABC | Look: tap a letter, hear "A is for Apple". Play: find the letter | 1: 2 choices · 2: 3 choices · 3: picture → first letter |
 | 🦆 Count | How many? Tap each one to count along | 1: 1–5 · 2: 3–10 · 3: adding two groups (≤10) |
+| 😄 Faces · 👃 My Body | Picture quizzes: 11 feelings ("Who is happy?") and 11 body parts ("Find the nose!") | 2 choices → 3 look-alikes → clues with 4 choices |
 | 🧠 Memory | Find the animal pairs | 1: 6 cards · 2: 8 · 3: 12 |
 | 🖌️ Sketch | See a finished picture and copy its colours by tapping to fill: 20 pictures, 20 paints; hints, never a wrong buzzer; finished ones go in her gallery. "Drawing in Sketch" on the Grown-ups page brings back Learn to draw and the three levels | Colouring: easy → 4 → 5 → 6 colours. Drawing (off by default): match → trace → copy freehand |
 | 🎹 Piano | 8 animal keys; songs play first, then the next key glows | – |

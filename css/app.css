@@ -60,6 +60,10 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: non
   padding: 3vmin 4vmin 5vmin;
 }
 @media (orientation: portrait) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+/* 7 or 8 tiles on a page still fit without scrolling */
+.tiles.many .label { text-align: center; font-size: 3.6vmin; white-space: nowrap; }
+@media (orientation: landscape) { .tiles.many { grid-template-columns: repeat(4, 1fr); } }
+@media (orientation: portrait) { .tiles.many { grid-gap: 2.5vmin; } .tiles.many .em { font-size: 12vmin; } }
 .tile {
   position: relative;
   display: -webkit-flex; display: flex;

@@ -1,4 +1,4 @@
-/* Picture Quiz: one engine for Colours, Shapes, Animals, Fruits & Veggies, Vehicles.
+/* Picture Quiz: one engine for Colours, Shapes, Animals, Fruits & Veggies, Vehicles, Faces, My Body.
    The category comes from the address (?c=animals) and its data from data/quiz/<c>.json.
    Look: tap a picture to hear it.  Play:
      Level 1 - "Find the cow!", starter items only, 2 choices
@@ -80,9 +80,12 @@
     return s.length >= 2 ? s : items;
   }
 
+  // Some pictures could both be right (a smiling face is happy too): "never" keeps them apart.
+  function clash(a, b) { return !!a.never && a.never.indexOf(b.id) >= 0; }
+
   // Wrong answers, best first: tiers are tried in order until we have enough.
   function wrongAnswers(target, lv, isClue, count) {
-    var rest = (lv === 1 ? starters() : items).filter(function (i) { return i.id !== target.id; });
+    var rest = (lv === 1 ? starters() : items).filter(function (i) { return i.id !== target.id && !clash(i, target) && !clash(target, i); });
     var tiers;
     if (isClue) {
       // A clue fits its own kind (e.g. "Who gives milk?" fits cow AND goat), so avoid that kind.

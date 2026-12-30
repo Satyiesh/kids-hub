@@ -1,7 +1,7 @@
 /* Offline support. Network first (so updates show up as soon as she is online),
    falling back to the saved copy when there is no internet.
    When you add or rename a file, add it to FILES and bump CACHE. */
-var CACHE = 'kids-hub-v2.5';
+var CACHE = 'kids-hub-v2.6';
 var FILES = [
   './',
   'index.html',
@@ -19,6 +19,7 @@ var FILES = [
   'data/sketch.json', 'data/learn.json',
   'data/quiz/colours.json', 'data/quiz/shapes.json', 'data/quiz/animals.json',
   'data/quiz/foods.json', 'data/quiz/vehicles.json',
+  'data/quiz/faces.json', 'data/quiz/body.json',
   'games/videos/', 'games/videos/index.html', 'games/videos/game.js',
   'games/draw/', 'games/draw/index.html', 'games/draw/game.js',
   'games/sketch/', 'games/sketch/index.html', 'games/sketch/game.js', 'games/sketch/learn.js',
