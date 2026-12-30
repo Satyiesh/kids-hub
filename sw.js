@@ -1,7 +1,7 @@
 /* Offline support. Network first (so updates show up as soon as she is online),
    falling back to the saved copy when there is no internet.
    When you add or rename a file, add it to FILES and bump CACHE. */
-var CACHE = 'kids-hub-v2.4';
+var CACHE = 'kids-hub-v2.5';
 var FILES = [
   './',
   'index.html',

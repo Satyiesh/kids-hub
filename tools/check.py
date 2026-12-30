@@ -80,6 +80,12 @@ def check_sketch():
     colours = {c["id"] for c in json.loads((ROOT / "data/quiz/colours.json").read_text(encoding="utf-8"))["items"]}
     palette = d.get("palette", [])
     out += [f"{name}: palette colour {c} is not in colours.json" for c in palette if c not in colours]
+    paints = d.get("paints", [])
+    if not paints or len({c.get("id") for c in paints}) != len(paints):
+        out.append(f"{name}: paints are missing or have duplicate ids (the gallery keeps them by id)")
+    for c in paints:
+        if not c.get("name") or not re.match(r"^(#[0-9a-f]{6}|rainbow)$", str(c.get("color"))):
+            out.append(f"{name} paint {c.get('id')}: needs a name and a color (#rrggbb or rainbow)")
     ids = [p.get("id") for p in d.get("pictures", [])]
     if len(set(ids)) != len(ids):
         out.append(f"{name}: duplicate picture ids")

@@ -58,3 +58,9 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 - Stars in `kidshub.sketchStars` (on the device only); Grown-ups "Reset all progress" clears them. Version 2.4.0, cache kids-hub-v2.4.
 - `FAR_OFF` in learn.js = how different her shape may be before she is shown it again (0.13; higher = more forgiving).
 - User approved going live on 2026-12-26 ("Yes, push it live"). Next: try it on the iPad with a real finger, and check the sound. Family to check the Marathi words (Check words page, Learn to draw).
+
+## 2026-12-30 Sketch is now tap-to-fill colouring (branch `sketch-tap-to-fill`, NOT pushed yet, cache kids-hub-v2.5)
+- User: "She is not liking to draw; instead upgrade it multi color choose to fill the color".
+- `tapToFill` in games/sketch/game.js; 20 `paints` in data/sketch.json (one is a rainbow). No wrong colours, no levels; each wheel or wing fills by itself. Gallery items carry `c` = a paint id per area.
+- Levels (match, trace, copy) and Learn to draw are kept behind Grown-ups > "Drawing in Sketch" (`sketchDrawing`, off by default).
+- Tested in desktop Chromium at 1024x748 and 768x1004: all 20 pictures, undo, gallery, empty tick, setting on. Not tested: real iPad (iOS 12), Marathi speech, offline.

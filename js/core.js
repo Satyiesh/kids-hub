@@ -6,7 +6,7 @@
 var K = (function () {
   'use strict';
 
-  var VERSION = '2.4.0';
+  var VERSION = '2.5.0';
 
   // Path from the current page back to the site root ("" on the hub, "../../" in a game).
   var me = document.currentScript;
@@ -27,7 +27,7 @@ var K = (function () {
     try { localStorage.setItem(PREFIX + key, JSON.stringify(value)); } catch (e) { /* private mode */ }
   }
 
-  var DEFAULTS = { nickname: '', voiceName: '', autoLevel: true, marathi: false, hidden: {} };
+  var DEFAULTS = { nickname: '', voiceName: '', autoLevel: true, marathi: false, sketchDrawing: false, hidden: {} };
   function settings() {
     var s = load('settings', {}), out = {};
     for (var k in DEFAULTS) {

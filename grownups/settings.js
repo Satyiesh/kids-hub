@@ -31,6 +31,10 @@
   $('marathi').checked = !!s.marathi;
   $('marathi').addEventListener('change', function () { s.marathi = $('marathi').checked; persist(); });
 
+  // Drawing in Sketch (off = tap-to-fill colouring only)
+  $('drawing').checked = !!s.sketchDrawing;
+  $('drawing').addEventListener('change', function () { s.sketchDrawing = $('drawing').checked; persist(); });
+
   // Auto levels
   $('auto').checked = s.autoLevel !== false;
   $('auto').addEventListener('change', function () { s.autoLevel = $('auto').checked; persist(); });

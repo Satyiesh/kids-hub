@@ -1,5 +1,5 @@
 {
- "_help": "Sketch pictures, easiest first, drawn on a 100 x 100 square. parts = areas to colour, bottom layer first; colour = an id from data/quiz/colours.json that is also in palette; many = the name is a plural (Can you make THEM red?); trace: false = skip this part at level 2; lines = details that are never coloured.",
+ "_help": "Sketch pictures, easiest first, drawn on a 100 x 100 square. parts = areas to colour, bottom layer first; colour = an id from data/quiz/colours.json that is also in palette; many = the name is a plural (Can you make THEM red?); trace: false = skip this part at level 2; lines = details that are never coloured. paints = the colours in tap-to-fill colouring (color = a hex colour, or \"rainbow\").",
  "palette": [
   "red",
   "orange",
@@ -9,6 +9,28 @@
   "purple",
   "pink",
   "black"
+ ],
+ "paints": [
+  { "id": "red", "name": "Red", "color": "#e03131" },
+  { "id": "orange", "name": "Orange", "color": "#fd7e14" },
+  { "id": "yellow", "name": "Yellow", "color": "#fcc419" },
+  { "id": "lightgreen", "name": "Light green", "color": "#94d82d" },
+  { "id": "green", "name": "Green", "color": "#2f9e44" },
+  { "id": "turquoise", "name": "Turquoise", "color": "#15aabf" },
+  { "id": "sky", "name": "Sky blue", "color": "#74c0fc" },
+  { "id": "blue", "name": "Blue", "color": "#1c7ed6" },
+  { "id": "navy", "name": "Dark blue", "color": "#1b3a8a" },
+  { "id": "purple", "name": "Purple", "color": "#7048e8" },
+  { "id": "lilac", "name": "Lilac", "color": "#c5a3f7" },
+  { "id": "pink", "name": "Pink", "color": "#f06595" },
+  { "id": "lightpink", "name": "Light pink", "color": "#ffc2d9" },
+  { "id": "peach", "name": "Peach", "color": "#ffc9a3" },
+  { "id": "maroon", "name": "Dark red", "color": "#8b1e3f" },
+  { "id": "brown", "name": "Brown", "color": "#8d5524" },
+  { "id": "grey", "name": "Grey", "color": "#adb5bd" },
+  { "id": "black", "name": "Black", "color": "#212529" },
+  { "id": "white", "name": "White", "color": "#ffffff" },
+  { "id": "rainbow", "name": "Rainbow", "color": "rainbow" }
  ],
  "pictures": [
   {

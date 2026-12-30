@@ -1,4 +1,6 @@
-/* Sketch: recreate a finished painting. Pictures come from data/sketch.json.
+/* Sketch: colour a picture. Pictures come from data/sketch.json.
+   Normally: tap to fill. Pick any of the 20 paints, tap a part, it fills. No wrong colours, no levels.
+   With "Drawing in Sketch" switched on in the grown-ups page, the pencil button and three levels come back:
      Level 1 - colour to match: pick a colour, tap a part. Any colour goes on; a wrong one gets a hint.
      Level 2 - trace: follow the thick faint lines, then the picture fills with colour.
      Level 3 - copy it freehand. She taps the tick when done; never marked.
@@ -14,7 +16,7 @@
   var MAX_POINTS = 3000; // per saved painting, so the iPad's small storage never fills up
   var SIZES = [1.5, 3.2, 6], DOTS = [1.8, 3.4, 5.6]; // brush width; dot on the button in vmin
   var app = document.getElementById('app');
-  var pictures = [], palette = [], colours = {};
+  var pictures = [], palette = [], colours = {}, paints = [];
   var round = 0; // goes up on every new screen, so late timers from an old one are ignored
   var relayout = null;
   var backTo = null; // where this screen's back button goes, if it has one
@@ -33,6 +35,7 @@
   Promise.all([K.getJSON('data/sketch.json'), K.getJSON('data/quiz/colours.json'), K.getJSON('data/learn.json')]).then(function (r) {
     r[1].items.forEach(function (c) { colours[c.id] = c; });
     palette = r[0].palette;
+    paints = r[0].paints;
     pictures = r[0].pictures;
     Sketch.shapes = r[2].shapes;
     Sketch.pictures = r[2].pictures;
@@ -64,10 +67,12 @@
     g.setAttribute('aria-label', 'My paintings');
     K.tap(g, function () { K.sfx.pop(); K.speak('Your paintings!'); gallery(); });
     grid.appendChild(g);
-    var l = K.el('button', 'btn sk-card sk-open sk-pencil', '✏️');
-    l.setAttribute('aria-label', 'Learn to draw');
-    K.tap(l, function () { K.sfx.pop(); K.speak('Learn to draw!'); Sketch.learn(); });
-    grid.appendChild(l);
+    if (K.settings().sketchDrawing) {
+      var l = K.el('button', 'btn sk-card sk-open sk-pencil', '✏️');
+      l.setAttribute('aria-label', 'Learn to draw');
+      K.tap(l, function () { K.sfx.pop(); K.speak('Learn to draw!'); Sketch.learn(); });
+      grid.appendChild(l);
+    }
     app.appendChild(grid);
     pager(grid, page, Math.ceil(pictures.length / PER_PAGE), 'More pictures!', function (n) { page = n; picker(); });
   }
@@ -105,7 +110,8 @@
   function start(p) {
     var lv = Math.min(K.level(ID), MAX);
     screen(picker);
-    if (lv === 1) colourIn(p);
+    if (!K.settings().sketchDrawing) tapToFill(p);
+    else if (lv === 1) colourIn(p);
     else if (lv === 2) trace(p);
     else copy(p);
   }
@@ -157,7 +163,7 @@
   }
   function shapes(p, fill) {
     return p.parts.map(function (part, i) {
-      return '<path data-i="' + i + '" d="' + part.d + '" fill="' + fill(part) + '"/>';
+      return '<path data-i="' + i + '" d="' + part.d + '" fill="' + fill(part, i) + '"/>';
     }).join('') + p.lines.map(function (d) { return '<path class="line" d="' + d + '"/>'; }).join('');
   }
   function painted(part) { return colours[part.colour].color; }
@@ -179,6 +185,101 @@
       select: function (id) { palette.forEach(function (c) { buttons[c].classList.toggle('on', c === id); }); },
       glow: function (id) { palette.forEach(function (c) { buttons[c].classList.toggle('sk-glow', c === id); }); }
     };
+  }
+
+  /* ----- tap to fill: any colour, anywhere ----- */
+  // Every separate area fills by itself, so each wheel or wing can have its own colour.
+  function areas(p) {
+    var out = [];
+    p.parts.forEach(function (part) {
+      part.d.split(/(?=M)/).forEach(function (d) { out.push({ d: d, name: part.name }); });
+    });
+    return out;
+  }
+  var RAINBOW = '<defs><linearGradient id="sk-rainbow" x1="0" y1="0" x2="1" y2="1">' +
+    ['#ff6b6b', '#ffa94d', '#ffe066', '#69db7c', '#4dabf7', '#b197fc'].map(function (c, i) {
+      return '<stop offset="' + i * 20 + '%" stop-color="' + c + '"/>';
+    }).join('') + '</linearGradient></defs>';
+  function paintOf(id) {
+    var c = paints.filter(function (q) { return q.id === id; })[0];
+    return !c ? '#fff' : c.color === 'rainbow' ? 'url(#sk-rainbow)' : c.color;
+  }
+  // chosen = a paint id for each area; areas without one stay white
+  function filled(p, chosen) {
+    return RAINBOW + shapes({ parts: areas(p), lines: p.lines }, function (a, i) { return paintOf(chosen[i]); });
+  }
+
+  function tapToFill(p) {
+    var list = areas(p), on = [], steps = [], over = false, told = false, paint = paints[0];
+    var box = K.el('div', 'sk-fill'), stage = K.el('div', 'sk-stage', svg(filled(p, on), 'sk-colour'));
+    box.appendChild(stage);
+    app.appendChild(box);
+    var nodes = stage.querySelectorAll('[data-i]');
+    var tools = toolbar([
+      ['↩️', 'Undo', function () {
+        var last = !over && steps.pop();
+        if (!last) return;
+        set(last.i, last.was);
+        K.sfx.tap();
+      }],
+      ['✅', 'Done', function () {
+        if (over) return;
+        if (!on.some(function (c) { return c; })) {
+          K.wobble(stage);
+          K.speak('Tap the picture to colour it!');
+          return;
+        }
+        over = true;
+        var mine = round;
+        keep(p, { c: list.map(function (a, i) { return on[i] || ''; }) });
+        K.celebrate(K.both('What a beautiful ' + p.name.toLowerCase() + '!', p.mr), function () {
+          if (mine === round) picker();
+        });
+      }]
+    ]).buttons;
+
+    var bar = K.el('div', 'sk-paints');
+    var swatches = paints.map(function (c) {
+      var s = K.el('button', 'swatch' + (c.color === 'rainbow' ? ' sk-rainbow' : ''));
+      if (c.color !== 'rainbow') s.style.background = c.color;
+      s.setAttribute('aria-label', c.name);
+      K.tap(s, function () {
+        paint = c;
+        show();
+        K.sfx.tap();
+        K.speak(K.both(c.name + '!', colours[c.id] && colours[c.id].mr));
+      });
+      bar.appendChild(s);
+      return s;
+    });
+    app.appendChild(bar);
+    function show() { swatches.forEach(function (s, i) { s.classList.toggle('on', paints[i] === paint); }); }
+    show();
+
+    relayout = function () {
+      var side = Math.floor(Math.min(box.clientWidth, box.clientHeight));
+      stage.style.width = stage.style.height = side + 'px';
+    };
+    relayout();
+    K.speak("Let's colour " + p.say + '! Pick a colour, then tap the picture.');
+
+    function set(i, id) {
+      on[i] = id;
+      nodes[i].setAttribute('fill', paintOf(id));
+      tools[1].classList.toggle('sk-glow', full());
+    }
+    function full() { return list.every(function (a, n) { return on[n]; }); }
+
+    tapParts(stage, function (i) {
+      if (over || on[i] === paint.id) return;
+      steps.push({ i: i, was: on[i] });
+      set(i, paint.id);
+      K.sfx.pop();
+      if (full() && !told) {
+        told = true;
+        K.speak('Wow! Tap the green tick when you are done.');
+      }
+    });
   }
 
   /* ----- level 1: colour to match ----- */
@@ -223,22 +324,27 @@
       else K.speak(got.name + ' ' + part.name + '!');
     }
 
-    // Small fingers slide and miss: use where the finger landed, or the nearest part to it.
+    tapParts(view.stage, fill);
+  }
+
+  // Calls tapped(i) for the part she touched.
+  // Small fingers slide and miss: use where the finger landed, or the nearest part to it.
+  function tapParts(stage, tapped) {
     function partAt(x, y) {
-      var near = view.stage.clientWidth * 0.04;
+      var near = stage.clientWidth * 0.04;
       var spots = [[0, 0], [near, 0], [-near, 0], [0, near], [0, -near], [near, near], [-near, near], [near, -near], [-near, -near]];
       for (var n = 0; n < spots.length; n++) {
         var hit = document.elementFromPoint(x + spots[n][0], y + spots[n][1]);
-        var i = hit && view.stage.contains(hit) ? hit.getAttribute('data-i') : null;
+        var i = hit && stage.contains(hit) ? hit.getAttribute('data-i') : null;
         if (i !== null) return parseInt(i, 10);
       }
       return -1;
     }
     var landed = -1;
-    fingers(view.stage, {
+    fingers(stage, {
       begin: function (x, y) { landed = partAt(x, y); },
       move: function () {},
-      end: function () { if (landed >= 0) fill(landed); landed = -1; }
+      end: function () { if (landed >= 0) tapped(landed); landed = -1; }
     });
   }
 
@@ -538,7 +644,7 @@
     list.forEach(function (item) {
       var p = pictures.concat(Sketch.pictures).filter(function (q) { return q.id === item.p; })[0];
       if (!p) return; // picture no longer in the game
-      var art = !item.s ? painting(p) : svg((item.f ? p.parts.map(function (q) {
+      var art = item.c ? svg(filled(p, item.c)) : !item.s ? painting(p) : svg((item.f ? p.parts.map(function (q) {
         return '<path d="' + q.d + '" fill="' + painted(q) + '" stroke="none"/>';
       }).join('') : '') + unpack(item.s));
       var b = K.el('button', 'btn sk-card', art);
