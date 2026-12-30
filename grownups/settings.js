@@ -31,6 +31,10 @@
   $('marathi').checked = !!s.marathi;
   $('marathi').addEventListener('change', function () { s.marathi = $('marathi').checked; persist(); });
 
+  // Sketch colouring level (levels are listed in games/sketch/game.js, COLOURS)
+  $('fillLevel').value = K.level('sketchFill');
+  $('fillLevel').addEventListener('change', function () { K.setLevel('sketchFill', parseInt($('fillLevel').value, 10)); });
+
   // Drawing in Sketch (off = tap-to-fill colouring only)
   $('drawing').checked = !!s.sketchDrawing;
   $('drawing').addEventListener('change', function () { s.sketchDrawing = $('drawing').checked; persist(); });

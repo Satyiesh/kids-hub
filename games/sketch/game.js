@@ -1,5 +1,7 @@
 /* Sketch: colour a picture. Pictures come from data/sketch.json.
-   Normally: tap to fill. Pick any of the 20 paints, tap a part, it fills. No wrong colours, no levels.
+   Normally: see and copy. A finished picture is the example; she picks a paint, taps a part, it fills.
+   Any colour goes on; one that differs from the example gets a hint. The tick finishes it as it is.
+   Four levels: the pictures as they are (up to 3 colours), then 4, 5 and 6 different colours in one picture.
    With "Drawing in Sketch" switched on in the grown-ups page, the pencil button and three levels come back:
      Level 1 - colour to match: pick a colour, tap a part. Any colour goes on; a wrong one gets a hint.
      Level 2 - trace: follow the thick faint lines, then the picture fills with colour.
@@ -9,6 +11,8 @@
    All shapes and finger strokes use a 100 x 100 square, so they fit any screen size. */
 (function () {
   'use strict';
+  var FILL = 'sketchFill', COLOURS = [0, 4, 5, 6]; // tap to fill: different colours at levels 1-4 (0 = as drawn, up to 3)
+  var EXTRA = ['blue', 'yellow', 'red', 'green', 'pink', 'orange', 'purple', 'brown']; // easy to tell apart
   var ID = 'sketch', MAX = 3, KEEP = 20, PER_PAGE = 10;
   var INK = '#3b2f4a';
   var REACH = 7;        // how far from a line still counts as on it (level 2)
@@ -57,8 +61,12 @@
   function picker() {
     screen(null);
     var grid = K.el('div', 'sk-grid');
-    pictures.slice(page * PER_PAGE, (page + 1) * PER_PAGE).forEach(function (p) {
-      var b = K.el('button', 'btn sk-card', painting(p));
+    var drawing = K.settings().sketchDrawing, need = COLOURS[fillLevel() - 1];
+    // Only pictures that can have exactly this level's number of colours.
+    var list = drawing ? pictures : pictures.filter(function (p) { return areas(p).length >= need && different(p.parts.map(function (q) { return q.colour; })) <= (need || 3); });
+    page = Math.min(page, Math.ceil(list.length / PER_PAGE) - 1);
+    list.slice(page * PER_PAGE, (page + 1) * PER_PAGE).forEach(function (p) {
+      var b = K.el('button', 'btn sk-card', drawing ? painting(p) : svg(filled(p, goalFor(p, need))));
       b.setAttribute('aria-label', p.name);
       K.tap(b, function () { K.sfx.pop(); start(p); });
       grid.appendChild(b);
@@ -67,14 +75,14 @@
     g.setAttribute('aria-label', 'My paintings');
     K.tap(g, function () { K.sfx.pop(); K.speak('Your paintings!'); gallery(); });
     grid.appendChild(g);
-    if (K.settings().sketchDrawing) {
+    if (drawing) {
       var l = K.el('button', 'btn sk-card sk-open sk-pencil', '✏️');
       l.setAttribute('aria-label', 'Learn to draw');
       K.tap(l, function () { K.sfx.pop(); K.speak('Learn to draw!'); Sketch.learn(); });
       grid.appendChild(l);
     }
     app.appendChild(grid);
-    pager(grid, page, Math.ceil(pictures.length / PER_PAGE), 'More pictures!', function (n) { page = n; picker(); });
+    pager(grid, page, Math.ceil(list.length / PER_PAGE), 'More pictures!', function (n) { page = n; picker(); });
   }
 
   // Same arrows, dots and swipe as the home screen, in the top bar.
@@ -187,12 +195,12 @@
     };
   }
 
-  /* ----- tap to fill: any colour, anywhere ----- */
+  /* ----- tap to fill: copy the example picture ----- */
   // Every separate area fills by itself, so each wheel or wing can have its own colour.
   function areas(p) {
     var out = [];
     p.parts.forEach(function (part) {
-      part.d.split(/(?=M)/).forEach(function (d) { out.push({ d: d, name: part.name }); });
+      part.d.split(/(?=M)/).forEach(function (d) { out.push({ d: d, name: part.name, colour: part.colour }); });
     });
     return out;
   }
@@ -209,8 +217,30 @@
     return RAINBOW + shapes({ parts: areas(p), lines: p.lines }, function (a, i) { return paintOf(chosen[i]); });
   }
 
+  function fillLevel() { return Math.min(K.level(FILL), COLOURS.length); }
+
+  function different(list) { return list.filter(function (c, i) { return list.indexOf(c) === i; }).length; }
+
+  // The example's colour for each area: as drawn, then repeats are swapped for new colours until there are enough.
+  function goalFor(p, need) {
+    var goal = areas(p).map(function (a) { return a.colour; });
+    function times(c) { return goal.filter(function (q) { return q === c; }).length; }
+    var spare = EXTRA.filter(function (c) { return !times(c); });
+    for (var i = goal.length - 1; i >= 0 && different(goal) < need; i--) {
+      if (times(goal[i]) < 2) continue;
+      goal[i] = spare.shift();
+    }
+    return goal;
+  }
+
   function tapToFill(p) {
-    var list = areas(p), on = [], steps = [], over = false, told = false, paint = paints[0];
+    var list = areas(p), on = [], steps = [], misses = [], over = false, paint = paints[0];
+    var need = COLOURS[fillLevel() - 1], goal = goalFor(p, need), wrong = 0;
+    var hello = "Look at the picture! Can you colour " + p.say + ' just the same?';
+    var example = K.el('button', 'btn sk-model sk-example', svg(filled(p, goal)));
+    example.setAttribute('aria-label', 'Hear it again');
+    K.tap(example, function () { K.speak(hello); });
+    app.appendChild(example);
     var box = K.el('div', 'sk-fill'), stage = K.el('div', 'sk-stage', svg(filled(p, on), 'sk-colour'));
     box.appendChild(stage);
     app.appendChild(box);
@@ -229,12 +259,7 @@
           K.speak('Tap the picture to colour it!');
           return;
         }
-        over = true;
-        var mine = round;
-        keep(p, { c: list.map(function (a, i) { return on[i] || ''; }) });
-        K.celebrate(K.both('What a beautiful ' + p.name.toLowerCase() + '!', p.mr), function () {
-          if (mine === round) picker();
-        });
+        end('What a beautiful ' + p.name.toLowerCase() + '!'); // her own way: does not count for the level
       }]
     ]).buttons;
 
@@ -261,24 +286,44 @@
       stage.style.width = stage.style.height = side + 'px';
     };
     relayout();
-    K.speak("Let's colour " + p.say + '! Pick a colour, then tap the picture.');
+    K.speak((need ? need + ' colours! ' : '') + hello);
+
+    function end(line) {
+      over = true;
+      var mine = round;
+      keep(p, { c: list.map(function (a, i) { return on[i] || ''; }) });
+      K.celebrate(K.both(line, p.mr), function () {
+        if (mine === round) picker(); // she may already have gone back herself
+      });
+    }
+    function glow(id) { swatches.forEach(function (s, i) { s.classList.toggle('sk-glow', paints[i].id === id); }); }
 
     function set(i, id) {
       on[i] = id;
       nodes[i].setAttribute('fill', paintOf(id));
-      tools[1].classList.toggle('sk-glow', full());
     }
-    function full() { return list.every(function (a, n) { return on[n]; }); }
 
     tapParts(stage, function (i) {
       if (over || on[i] === paint.id) return;
       steps.push({ i: i, was: on[i] });
       set(i, paint.id);
-      K.sfx.pop();
-      if (full() && !told) {
-        told = true;
-        K.speak('Wow! Tap the green tick when you are done.');
+      var a = list[i], want = colours[goal[i]];
+      if (paint.id !== goal[i]) {
+        wrong++;
+        misses[i] = (misses[i] || 0) + 1;
+        if (misses[i] >= 2) glow(goal[i]); // still hunting: show her which paint
+        wiggle(example.querySelector('[data-i="' + i + '"]'));
+        K.sfx.soft();
+        K.speak(K.both('Look at the picture! Can you find ' + want.name.toLowerCase() + '?', want.mr));
+        return;
       }
+      if (misses[i] >= 2) glow(null);
+      misses[i] = 0;
+      K.sfx.pop();
+      if (goal.every(function (c, n) { return on[n] === c; })) {
+        end(K.record(FILL, wrong <= 2, COLOURS.length) > 0 ? 'Level up! More colours!' : 'You did it! Just the same!');
+      }
+      else K.speak(paint.name + ' ' + a.name + '!');
     });
   }
 

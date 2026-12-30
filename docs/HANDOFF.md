@@ -61,6 +61,8 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 
 ## 2026-12-30 Sketch is now tap-to-fill colouring (branch `sketch-tap-to-fill`, NOT pushed yet, cache kids-hub-v2.5)
 - User: "She is not liking to draw; instead upgrade it multi color choose to fill the color".
-- `tapToFill` in games/sketch/game.js; 20 `paints` in data/sketch.json (one is a rainbow). No wrong colours, no levels; each wheel or wing fills by itself. Gallery items carry `c` = a paint id per area.
+- `tapToFill` in games/sketch/game.js; 20 `paints` in data/sketch.json (one is a rainbow). Each wheel or wing fills by itself. Gallery items carry `c` = a paint id per area.
+- User then said "show a picture which she will see and replicate": a finished example is on screen. A different colour still goes on, then a hint, and the right paint glows after 2 misses on a part. All the same = finished; the tick finishes it any time.
+- "Level up with more colors to fill in image 4-5-6": 4 levels (`COLOURS` in game.js, progress id `sketchFill`): as drawn, then 4, 5, 6 different colours. Each level shows only the pictures that can have exactly that many; repeated colours are swapped for new ones (`goalFor`).
 - Levels (match, trace, copy) and Learn to draw are kept behind Grown-ups > "Drawing in Sketch" (`sketchDrawing`, off by default).
 - Tested in desktop Chromium at 1024x748 and 768x1004: all 20 pictures, undo, gallery, empty tick, setting on. Not tested: real iPad (iOS 12), Marathi speech, offline.

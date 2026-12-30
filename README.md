@@ -10,7 +10,7 @@ Plain HTML/CSS/ES5 JavaScript, no build step. Hosted on GitHub Pages; works offl
 | 🔤 ABC | Look: tap a letter, hear "A is for Apple". Play: find the letter | 1: 2 choices · 2: 3 choices · 3: picture → first letter |
 | 🦆 Count | How many? Tap each one to count along | 1: 1–5 · 2: 3–10 · 3: adding two groups (≤10) |
 | 🧠 Memory | Find the animal pairs | 1: 6 cards · 2: 8 · 3: 12 |
-| 🖌️ Sketch | Tap to fill: 20 pictures, 20 paints (one is rainbow), any colour anywhere; finished ones go in her gallery. "Drawing in Sketch" on the Grown-ups page brings back Learn to draw and the three levels | Off by default: colour to match → trace the lines → copy freehand |
+| 🖌️ Sketch | See a finished picture and copy its colours by tapping to fill: 20 pictures, 20 paints; hints, never a wrong buzzer; finished ones go in her gallery. "Drawing in Sketch" on the Grown-ups page brings back Learn to draw and the three levels | Colouring: easy → 4 → 5 → 6 colours. Drawing (off by default): match → trace → copy freehand |
 | 🎹 Piano | 8 animal keys; songs play first, then the next key glows | – |
 
 **Levels move by themselves:** 4 of the last 5 right → level up; 0–1 right → level down.

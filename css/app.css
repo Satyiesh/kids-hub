@@ -461,9 +461,10 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: non
 @-webkit-keyframes sk-glow { from { box-shadow: 0 0 0 .9vmin #ffd43b; } to { box-shadow: 0 0 0 1.4vmin #ffd43b, 0 0 4vmin 2vmin #ffd43b; } }
 @keyframes sk-glow { from { box-shadow: 0 0 0 .9vmin #ffd43b; } to { box-shadow: 0 0 0 1.4vmin #ffd43b, 0 0 4vmin 2vmin #ffd43b; } }
 
-/* Tap to fill: two rows of paints below the picture, or a block beside it in landscape. */
+/* Copy the example: example on top, her picture, two rows of paints. In landscape the example and paints sit beside it. */
+.sk-example { position: absolute; top: var(--top); left: 50%; width: 28vmin; height: 28vmin; margin-left: -14vmin; border: 1vmin solid #ffc078; }
 .sk-fill {
-  position: absolute; top: var(--top); left: 2.5vmin; right: 2.5vmin; bottom: 25vmin;
+  position: absolute; top: calc(var(--top) + 30vmin); left: 2.5vmin; right: 2.5vmin; bottom: 25vmin;
   display: -webkit-flex; display: flex;
   -webkit-align-items: center; align-items: center;
   -webkit-justify-content: center; justify-content: center;
@@ -476,7 +477,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: non
 .sk-paints .swatch { width: 8.4vmin; height: 8.4vmin; margin: 0; }
 .sk-rainbow { background: linear-gradient(135deg, #ff6b6b, #ffa94d, #ffe066, #69db7c, #4dabf7, #b197fc); }
 @media (orientation: landscape) {
-  .sk-fill { right: 52vmin; bottom: 3vmin; }
-  .sk-paints { left: auto; right: 2.5vmin; width: 48vmin; top: var(--top); bottom: 3vmin; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 15vmin; align-content: center; }
-  .sk-paints .swatch { width: 10.5vmin; height: 10.5vmin; }
+  .sk-example { left: auto; right: 12.5vmin; margin-left: 0; }
+  .sk-fill { top: var(--top); right: 52vmin; bottom: 3vmin; }
+  .sk-paints { left: auto; right: 2.5vmin; width: 48vmin; top: calc(var(--top) + 29vmin); bottom: 2vmin; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 10.4vmin; align-content: center; }
 }
