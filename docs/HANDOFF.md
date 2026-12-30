@@ -66,3 +66,4 @@ Hub, ABC look + play, Count level 3 answer flow, a full Memory round, Piano play
 - "Level up with more colors to fill in image 4-5-6": 4 levels (`COLOURS` in game.js, progress id `sketchFill`): as drawn, then 4, 5, 6 different colours. Each level shows only the pictures that can have exactly that many; repeated colours are swapped for new ones (`goalFor`).
 - Levels (match, trace, copy) and Learn to draw are kept behind Grown-ups > "Drawing in Sketch" (`sketchDrawing`, off by default).
 - Tested in desktop Chromium at 1024x748 and 768x1004: all 20 pictures, undo, gallery, empty tick, setting on. Not tested: real iPad (iOS 12), Marathi speech, offline.
+- Tested 2026-12-30 (desktop Chromium, both orientations): every picture at all 4 levels, and moving up by itself after 5 good pictures a level.
